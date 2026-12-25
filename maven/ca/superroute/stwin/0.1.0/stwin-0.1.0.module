@@ -1,0 +1,78 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ca.superroute",
+    "module": "stwin",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "stwin-0.1.0.aar",
+          "url": "stwin-0.1.0.aar",
+          "size": 861031,
+          "sha512": "0dbef8dbcfb524c82550cd8291553bab8b30eead725086061d84dcbee25e82cda62a8e1ddb2a306646c99fa2317a0a35b73c4ba65285061f8928b2047415c3e2",
+          "sha256": "5ae9a646a84fa710e93e25bee5908bf2c5d6a627de12537c255f9b3dbc3ffe2e",
+          "sha1": "1dd1b45ebbcc1cc5b99b821f0d6c6ab1f6f4f8f3",
+          "md5": "332b405c0bb093adf31b3d65bc0d5dc2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "stwin-0.1.0.aar",
+          "url": "stwin-0.1.0.aar",
+          "size": 861031,
+          "sha512": "0dbef8dbcfb524c82550cd8291553bab8b30eead725086061d84dcbee25e82cda62a8e1ddb2a306646c99fa2317a0a35b73c4ba65285061f8928b2047415c3e2",
+          "sha256": "5ae9a646a84fa710e93e25bee5908bf2c5d6a627de12537c255f9b3dbc3ffe2e",
+          "sha1": "1dd1b45ebbcc1cc5b99b821f0d6c6ab1f6f4f8f3",
+          "md5": "332b405c0bb093adf31b3d65bc0d5dc2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "stwin-0.1.0-sources.jar",
+          "url": "stwin-0.1.0-sources.jar",
+          "size": 3040,
+          "sha512": "3e7d652d6349e94da275016c3992756df4dc3eacfd56538b996b1b7e193bf609c3889fb6aa047f655776f3621282be4f0d3b554e34d5607c70d08a25b8b8c911",
+          "sha256": "2ba7029967caf35d92bbe31e3cb3b78d772250c85eb0260f6b6ec596f01a0926",
+          "sha1": "7b47e5a7b3c38d9529da74bca6de5ba716e3ecda",
+          "md5": "54366ba27d25f5592ab156de839a7819"
+        }
+      ]
+    }
+  ]
+}
