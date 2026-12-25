@@ -14,6 +14,12 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
     case yardStates(Data, animate: Bool = false)
     /// Any of night, roofs, stays, flows, alerts, select and focus.
     case yardShow(Data)
+    /// Opens a floor with its sorting areas (GET /api/v1/driver/routes/{id}/pickup/map, a row of floors).
+    case sorting(Data)
+    /// The whole state of the floor: places, way, returns, wrong and each.
+    case sortingState(Data)
+    /// Any of motion, view (angle or top) and walk.
+    case sortingShow(Data)
     case play, pause
     case seek(Double)
     case home, clear
@@ -148,6 +154,15 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
       payload = ["states": try object(data), "animate": animate] as [String: Any]
     case .yardShow(let data):
       name = "yard_show"
+      payload = try object(data)
+    case .sorting(let data):
+      name = "sorting"
+      payload = try object(data)
+    case .sortingState(let data):
+      name = "sorting_state"
+      payload = try object(data)
+    case .sortingShow(let data):
+      name = "sorting_show"
       payload = try object(data)
     case .play: name = "play"
     case .pause: name = "pause"

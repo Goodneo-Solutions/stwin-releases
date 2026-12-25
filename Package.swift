@@ -4,7 +4,7 @@ import PackageDescription
 // Written by sTwin's release. Documentation: https://open.superroute.ca/developer/stwin
 let package = Package(
     name: "STwin",
-    platforms: [.macOS(.v13), .iOS(.v16)],
+    platforms: [.macOS(.v13), .iOS(.v15)],
     products: [.library(name: "STwin", targets: ["STwin"])],
     targets: [
         .target(
