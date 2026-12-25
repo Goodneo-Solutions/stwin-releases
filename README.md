@@ -21,7 +21,7 @@ Each version is a tag and a release; the npm, NuGet and Flutter packages are als
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/Goodneo-Solutions/stwin-releases", from: "0.1.2")
+.package(url: "https://github.com/Goodneo-Solutions/stwin-releases", from: "0.1.5")
 // target dependency
 .product(name: "STwin", package: "stwin-releases")
 ```
@@ -34,7 +34,7 @@ iOS 15+, macOS 13+.
 // settings.gradle.kts
 dependencyResolutionManagement { repositories { maven("https://goodneo-solutions.github.io/stwin-releases/maven") } }
 // build.gradle.kts
-implementation("ca.superroute:stwin:0.1.2")
+implementation("ca.superroute:stwin:0.1.5")
 ```
 
 API 24 or later.

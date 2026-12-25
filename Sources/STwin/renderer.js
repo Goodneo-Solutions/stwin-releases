@@ -26352,7 +26352,7 @@ void main() {
       for (const [x, z, w, d] of [[0, -D / 2, W, 0.08], [0, D / 2, W, 0.08], [-W / 2, 0, 0.08, D], [W / 2, 0, 0.08, D]]) mesh(scene, "box", surface.material(8030097), x, 0.06, z, w + 0.08, 0.12, d + 0.08, false);
       const racks = { 2973594: [], 14251054: [], 11713986: [] };
       for (const [x, y, w, h, turn] of floor.shelves || []) {
-        const g = frame2({ x, y, width: w, height: h, rotation: turn }), put = (key2, ...box) => {
+        const g = frame2({ x, y, width: w, height: h, rotation: turn }), put2 = (key2, ...box) => {
           temp.position.set(...box.slice(0, 3));
           temp.scale.set(...box.slice(3));
           temp.rotation.set(0, 0, 0);
@@ -26361,10 +26361,10 @@ void main() {
         };
         g.updateMatrix();
         const bays = Math.max(1, Math.round(w / 2.7));
-        for (let i = 0; i <= bays; i++) for (const s of [-1, 1]) put(2973594, -w / 2 + i * w / bays, 1.25, s * (h / 2 - 0.04), 0.08, 2.5, 0.08);
+        for (let i = 0; i <= bays; i++) for (const s of [-1, 1]) put2(2973594, -w / 2 + i * w / bays, 1.25, s * (h / 2 - 0.04), 0.08, 2.5, 0.08);
         for (const y2 of [0.18, 0.95, 1.72, 2.45]) {
-          put(11713986, 0, y2, 0, w, 0.03, h - 0.06);
-          for (const s of [-1, 1]) put(14251054, 0, y2, s * (h / 2 - 0.03), w, 0.09, 0.05);
+          put2(11713986, 0, y2, 0, w, 0.03, h - 0.06);
+          for (const s of [-1, 1]) put2(14251054, 0, y2, s * (h / 2 - 0.03), w, 0.09, 0.05);
         }
         scene.remove(g);
       }
@@ -26509,7 +26509,7 @@ void main() {
       }
       const leaving = [], mistakes = [];
       function update(next = {}) {
-        state = Object.assign({ places: {}, way: [], returns: [], wrong: [] }, next);
+        state = Object.assign({ places: {}, way: [], returns: [], wrong: [], carry: "out" }, next);
         piles.children.slice().forEach((m) => {
           m.removeFromParent();
           m.dispose();
@@ -26532,7 +26532,8 @@ void main() {
             rows.get(key2).push(new T.Matrix4().multiplyMatrices(pad.group.matrix, temp.matrix.compose(new T.Vector3(x, y, z), new T.Quaternion(), new T.Vector3(...BOX))));
           });
           const count = groups.reduce((sum, g) => sum + g.count, 0);
-          if (motion && pad.group.userData.drawn && count < pad.count) depart(pad, Math.min(6, Math.ceil((pad.count - count) / each)), main);
+          const inwards = state.carry === "in", change = inwards ? count - pad.count : pad.count - count;
+          if (motion && pad.group.userData.drawn && change > 0) fly(pad, Math.min(6, Math.ceil(change / each)), main, inwards);
           Object.assign(pad, { count, each });
           pad.group.userData.drawn = true;
           if (pad.label) drop(pad.label);
@@ -26566,11 +26567,12 @@ void main() {
         renderer.shadowMap.needsUpdate = true;
         due = true;
       }
-      function depart(pad, many, main) {
-        const out = floor.start ? at(floor.start.x, floor.start.y) : [pad.group.position.x, D / 2 + 2];
+      function fly(pad, many, main, inwards) {
+        const out = floor.start ? at(floor.start.x, floor.start.y) : [pad.group.position.x, D / 2 + 2], door = new T.Vector3(out[0], 0.9, out[1]), area = new T.Vector3(pad.group.position.x, 1, pad.group.position.z);
         for (let i = 0; i < many && leaving.length < 40; i++) {
-          const one = mesh(scene, "box", face(main && main.code || "", main && main.colour || OTHER), pad.group.position.x, 1, pad.group.position.z, ...BOX, false);
-          leaving.push({ one, from: one.position.clone(), to: new T.Vector3(out[0], 0.9, out[1]), t: -i * 0.18 });
+          const one = mesh(scene, "box", face(main && main.code || "", main && main.colour || OTHER), area.x, 1, area.z, ...BOX, false);
+          one.visible = false;
+          leaving.push({ one, from: inwards ? door : area, to: inwards ? area : door, t: -i * 0.18 });
         }
       }
       let walker = null;
@@ -26622,6 +26624,28 @@ void main() {
         scene.add(root);
         return root;
       }
+      const carried = (g) => state.carry === "in" ? g.bring || 0 : g.count;
+      function onCart(pad) {
+        const { cart, load } = walker.userData, given = state.places[pad.place.id];
+        (given && given.groups || []).filter((g) => g.mine !== false && carried(g) > 0).slice(0, 4).forEach((g) => {
+          for (let i = 0; i < Math.min(2, carried(g)) && load.length < 8; i++) {
+            const n = load.length, one = mesh(cart, "box", face(g.code || "", g.colour), n % 2 ? 0.15 : -0.15, 0.4 + Math.floor(n / 4) * 0.28, Math.floor(n % 4 / 2) * 0.46 - 0.2, 0.28, 0.27, 0.42);
+            one.userData.pad = pad;
+            load.push(one);
+          }
+        });
+      }
+      const put = [];
+      function putDown(pad) {
+        const { load } = walker.userData;
+        load.filter((m) => m.userData.pad === pad).forEach((m, i) => {
+          load.splice(load.indexOf(m), 1);
+          pad.group.add(m);
+          m.position.set((i - 0.5) * STEP[0], BOX[1] / 2 + 0.03, pad.place.height / 2 - 0.35);
+          m.scale.set(...BOX);
+          put.push(m);
+        });
+      }
       function walk(done) {
         stop();
         moved = true;
@@ -26630,6 +26654,7 @@ void main() {
         walker = walker || person();
         walker.visible = true;
         walker.userData.load.splice(0).forEach((m) => m.removeFromParent());
+        if (state.carry === "in") new Set(ways.map((w) => nearest(w.points[w.points.length - 1]))).forEach(onCart);
         walking = { ways, at: 0, d: 0, wait: 0, done };
         const long = ways.reduce((sum, w) => sum + w.long, 0);
         walking.speed = Math.max(1.6, long / 22);
@@ -26641,6 +26666,7 @@ void main() {
         const { done } = walking;
         walking = null;
         if (walker) walker.visible = false;
+        put.splice(0).forEach((m) => m.removeFromParent());
         renderer.shadowMap.needsUpdate = due = true;
         if (done) done();
       }
@@ -26658,7 +26684,7 @@ void main() {
           return;
         }
         w.d = Math.min(way.long, w.d + dt * w.speed);
-        const p = on(way, w.d), { legs, cart, load } = walker.userData;
+        const p = on(way, w.d), { legs } = walker.userData;
         walker.position.set(p.at.x, 0, p.at.z);
         let turn = p.turn - walker.rotation.y;
         turn = Math.atan2(Math.sin(turn), Math.cos(turn));
@@ -26672,13 +26698,8 @@ void main() {
           camera.position.add(move);
         }
         if (w.d >= way.long) {
-          const pad = nearest(p.at), given = state.places[pad.place.id];
-          (given && given.groups || []).filter((g) => g.mine !== false && g.count > 0).slice(0, 4).forEach((g) => {
-            for (let i = 0; i < Math.min(2, g.count) && load.length < 8; i++) {
-              const n = load.length;
-              load.push(mesh(cart, "box", face(g.code || "", g.colour), n % 2 ? 0.15 : -0.15, 0.4 + Math.floor(n / 4) * 0.28, Math.floor(n % 4 / 2) * 0.46 - 0.2, 0.28, 0.27, 0.42));
-            }
-          });
+          if (state.carry === "in") putDown(nearest(p.at));
+          else onCart(nearest(p.at));
           legs.forEach((leg) => {
             leg.rotation.x = 0;
           });
@@ -26838,6 +26859,9 @@ void main() {
           wrong: mistakes.length,
           walking: !!walking,
           top: top2,
+          moving: leaving.length,
+          cart: walking ? walker.userData.load.length : 0,
+          put: put.length,
           places: Object.fromEntries(Object.entries(pads).map(([id, p]) => [id, { count: p.count, each: p.each, frame: p.alarm[0].visible }]))
         }),
         screenOf(id) {
@@ -27326,13 +27350,14 @@ void main() {
     const every = (value, test) => Array.isArray(value) && value.every(test);
     const count = (value) => Number.isFinite(value) && value >= 0;
     const lines = (value) => every(value, (line) => line === null || every(line, (at) => every(at, Number.isFinite) && at.length === 2));
-    const area = (value) => row(value) && (value.lines === void 0 || every(value.lines, (line) => typeof line === "string")) && (value.groups === void 0 || every(value.groups, (group) => row(group) && count(group.count) && count(group.due) && /^#[0-9a-f]{6}$/i.test(group.colour)));
+    const area = (value) => row(value) && (value.lines === void 0 || every(value.lines, (line) => typeof line === "string")) && (value.groups === void 0 || every(value.groups, (group) => row(group) && count(group.count) && count(group.due) && (group.bring === void 0 || count(group.bring)) && /^#[0-9a-f]{6}$/i.test(group.colour)));
     const floor = {
       places: (value) => row(value) && Object.values(value).every(area),
       way: lines,
       returns: lines,
       wrong: (value) => every(value, row),
-      each: (value) => typeof value === "string"
+      each: (value) => typeof value === "string",
+      carry: (value) => value === "out" || value === "in"
     };
     const sights = {
       motion: [(value) => typeof value === "boolean", (value) => sorting.setMotion(value)],
