@@ -19980,6 +19980,50 @@ void main() {
       for (const y of [0.15, 2.71]) box(fork2, charcoal, 0, y, 0.52, 1.13, 0.106, 0.1);
       for (let j = -2; j <= 2; j++) box(fork2, rubber, j * 0.15, 0.398, 0.625, 0.028, 0.61, 0.03);
     };
+    sdk.cab = function(truck, { box, geometry, beam, surface }, plate = "") {
+      const glass = 3560295;
+      surface.finish(glass, {
+        color: surface.rgb(glass),
+        metalness: 0.72,
+        roughness: 0.11,
+        envMapIntensity: 2.7
+      });
+      geometry(truck, "rounded", paint, 0, 0.23, 9.41, 2.52, 1.26, 2.22);
+      geometry(truck, "rounded", paint, 0, 1.15, 9.1, 2.48, 1.87, 1.64);
+      geometry(truck, "rounded", glass, 0, 1.33, 10.23, 2.44, 1.025, 0.08, -0.19);
+      box(truck, steel, 0, 1.856, 10.34, 2.57, 0.045, 0.16);
+      box(truck, charcoal, 0, -0.579, 10.612, 2.51, 0.088, 0.04);
+      for (const x of [-0.77, -0.39, 0, 0.39, 0.77]) box(truck, 16757838, x, 1.958, 10.376, 0.104, 0.051, 0.033);
+      for (const side of [-1, 1]) {
+        box(truck, steel, side * 1.26, -0.351, 8.72, 0.18, 0.073, 0.57);
+        box(truck, steel, side * 1.26, -0.574, 8.72, 0.18, 0.073, 0.57);
+        box(truck, 1585722, side * 1.27, 0.505, 9.48, 0.022, 0.052, 1.91);
+        box(truck, 1585722, side * 1.27, 0.68, 8.59, 0.022, 0.32, 0.031);
+        box(truck, 1585722, side * 1.27, 0.67, 10.344, 0.022, 0.34, 0.031);
+      }
+      geometry(truck, "rounded", paint, 0, 1.91, 9.38, 2.59, 0.19, 1.98);
+      geometry(truck, "rounded", paint, 0, 2.085, 9.06, 2.54, 0.36, 1.45, 0.15);
+      geometry(truck, "rounded", paint, 0, 2.32, 8.79, 2.51, 0.32, 0.96, 0.23);
+      box(truck, charcoal, 0, 0.18, 10.54, 1.61, 0.98, 0.085);
+      for (let i = 0; i < 6; i++) box(truck, alloy, 0, -0.16 + i * 0.132, 10.595, 1.58, 0.045, 0.03);
+      geometry(truck, "rounded", paint, 0, -0.49, 10.49, 2.59, 0.33, 0.22);
+      if (plate) box(truck, surface.sign(plate, "#162330", "#f2ead3"), 0, -0.45, 10.613, 0.57, 0.145, 0.024);
+      for (const s of [-1, 1]) {
+        box(truck, glass, s * 1.249, 1.32, 9.46, 0.035, 0.93, 1.48);
+        box(truck, paint, s * 1.25, 1.32, 10.23, 0.085, 1.06, 0.095, -0.19);
+        box(truck, paint, s * 1.278, 1.32, 9.05, 0.04, 0.96, 0.07);
+        box(truck, charcoal, s * 1.32, 1.64, 10.02, 0.51, 0.053, 0.055);
+        box(truck, charcoal, s * 1.56, 1.42, 10.02, 0.135, 0.53, 0.22);
+        box(truck, charcoal, s * 1.275, 0.62, 8.97, 0.035, 0.063, 0.19);
+        geometry(truck, "rounded", 872539, s * 1.292, 0.19, 9.57, 0.035, 0.56, 1.77);
+        box(truck, charcoal, s * 1.05, 0.055, 10.542, 0.39, 0.44, 0.117);
+        box(truck, "lamp", s * 1.05, 0.112, 10.605, 0.33, 0.113, 0.02);
+        box(truck, orange, s * 1.05, -0.052, 10.605, 0.34, 0.042, 0.02);
+        box(truck, "lamp", s * 1.11, 1.93, 10.38, 0.18, 0.068, 0.06);
+        beam(truck, rubber, [s * 0.76, 0.89, 10.366], [s * 0.76 - 0.53, 0.99, 10.345], 0.023);
+      }
+    };
+    sdk.wheels = wheelBuilder;
     sdk.vehicles = function({
       scene,
       group,
@@ -19994,13 +20038,6 @@ void main() {
       dockCrew
     }) {
       const truck = group(scene), fork2 = group(scene), carriage = group(fork2), load = group(scene);
-      const glass = 3560295;
-      surface.finish(glass, {
-        color: surface.rgb(glass),
-        metalness: 0.72,
-        roughness: 0.11,
-        envMapIntensity: 2.7
-      });
       const wheels = [];
       const wheel = wheelBuilder({ group, tube, low }, wheels);
       contact(truck, 0, -1.092, 5.24, 4.7, 14);
@@ -20063,40 +20100,7 @@ void main() {
       box(canopy, container ? 12144690 : 14738659, 0, 0, 0, 2.86, 0.08, 8.04);
       for (let j = 0; j < 21; j++) box(canopy, steel, 0, 0.051, j * 0.386 - 3.86, 2.79, 0.025, 0.045);
       for (const z of [0.08, 4, 7.92]) box(truck, steel, 0, 2.81, z, 2.78, 0.055, 0.065);
-      geometry(truck, "rounded", paint, 0, 0.23, 9.41, 2.52, 1.26, 2.22);
-      geometry(truck, "rounded", paint, 0, 1.15, 9.1, 2.48, 1.87, 1.64);
-      geometry(truck, "rounded", glass, 0, 1.33, 10.23, 2.44, 1.025, 0.08, -0.19);
-      box(truck, steel, 0, 1.856, 10.34, 2.57, 0.045, 0.16);
-      box(truck, charcoal, 0, -0.579, 10.612, 2.51, 0.088, 0.04);
-      for (const x of [-0.77, -0.39, 0, 0.39, 0.77]) box(truck, 16757838, x, 1.958, 10.376, 0.104, 0.051, 0.033);
-      for (const side of [-1, 1]) {
-        box(truck, steel, side * 1.26, -0.351, 8.72, 0.18, 0.073, 0.57);
-        box(truck, steel, side * 1.26, -0.574, 8.72, 0.18, 0.073, 0.57);
-        box(truck, 1585722, side * 1.27, 0.505, 9.48, 0.022, 0.052, 1.91);
-        box(truck, 1585722, side * 1.27, 0.68, 8.59, 0.022, 0.32, 0.031);
-        box(truck, 1585722, side * 1.27, 0.67, 10.344, 0.022, 0.34, 0.031);
-      }
-      geometry(truck, "rounded", paint, 0, 1.91, 9.38, 2.59, 0.19, 1.98);
-      geometry(truck, "rounded", paint, 0, 2.085, 9.06, 2.54, 0.36, 1.45, 0.15);
-      geometry(truck, "rounded", paint, 0, 2.32, 8.79, 2.51, 0.32, 0.96, 0.23);
-      box(truck, charcoal, 0, 0.18, 10.54, 1.61, 0.98, 0.085);
-      for (let i = 0; i < 6; i++) box(truck, alloy, 0, -0.16 + i * 0.132, 10.595, 1.58, 0.045, 0.03);
-      geometry(truck, "rounded", paint, 0, -0.49, 10.49, 2.59, 0.33, 0.22);
-      box(truck, surface.sign("ST  218", "#162330", "#f2ead3"), 0, -0.45, 10.613, 0.57, 0.145, 0.024);
-      for (const s of [-1, 1]) {
-        box(truck, glass, s * 1.249, 1.32, 9.46, 0.035, 0.93, 1.48);
-        box(truck, paint, s * 1.25, 1.32, 10.23, 0.085, 1.06, 0.095, -0.19);
-        box(truck, paint, s * 1.278, 1.32, 9.05, 0.04, 0.96, 0.07);
-        box(truck, charcoal, s * 1.32, 1.64, 10.02, 0.51, 0.053, 0.055);
-        box(truck, charcoal, s * 1.56, 1.42, 10.02, 0.135, 0.53, 0.22);
-        box(truck, charcoal, s * 1.275, 0.62, 8.97, 0.035, 0.063, 0.19);
-        geometry(truck, "rounded", 872539, s * 1.292, 0.19, 9.57, 0.035, 0.56, 1.77);
-        box(truck, charcoal, s * 1.05, 0.055, 10.542, 0.39, 0.44, 0.117);
-        box(truck, "lamp", s * 1.05, 0.112, 10.605, 0.33, 0.113, 0.02);
-        box(truck, orange, s * 1.05, -0.052, 10.605, 0.34, 0.042, 0.02);
-        box(truck, "lamp", s * 1.11, 1.93, 10.38, 0.18, 0.068, 0.06);
-        beam(truck, rubber, [s * 0.76, 0.89, 10.366], [s * 0.76 - 0.53, 0.99, 10.345], 0.023);
-      }
+      sdk.cab(truck, { box, geometry, beam, surface }, "ST  218");
       sdk.forkBody(fork2, { box, geometry, contact, tube, wheel }, carriage);
       box(fork2, surface.sign("F 02"), 0, 0.81, -1.695, 0.58, 0.18, 0.022);
       const skin = 11235402, uniform = 2438984;
@@ -25011,8 +25015,1253 @@ void main() {
       };
     };
   })(scope2.STwin);
+  (function(T, sdk) {
+    "use strict";
+    const LOOKS = {
+      day: { sky: 13162723, hemi: 0.65, sun: 1, env: 0.45, light: 16772563, field: 0, paint: 1 },
+      dim: { sky: 1780024, hemi: 0.24, sun: 0.22, env: 0.12, light: 13688831, field: 0.8, paint: 0.6 },
+      night: { sky: 1253171, hemi: 0.13, sun: 0.12, env: 0.07, light: 12440063, field: 0.92, paint: 0.55 }
+    };
+    const FLOWS = { in: 2282478, out: 16747069, inside: 11638780 };
+    const ALERTS = { stay: 16729139, late: 16747039, called: 16747039, gate: 16747039 };
+    const LAMP = { every: 32, high: 9, most: 160, clear: 2.5 };
+    const ROUTES = 160;
+    sdk.yardLayers = function({ scene, surface, hemi, sun, slots, ways, gates, buildings, put, high, route, still, requestDraw }) {
+      const owned = /* @__PURE__ */ new Set(), own = (thing) => (owned.add(thing), thing), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const night = new T.Group(), flows = new T.Group(), alerts = new T.Group();
+      for (const group of [night, flows, alerts]) {
+        group.visible = false;
+        scene.add(group);
+      }
+      const basic = (options) => own(new T.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, ...options }));
+      const halo = (() => {
+        const canvas = document.createElement("canvas"), c = canvas.getContext("2d"), fade = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+        canvas.width = canvas.height = 128;
+        for (let i = 0; i <= 10; i++) fade.addColorStop(i / 10, `rgba(255,255,255,${((1 - i / 10) ** 3).toFixed(4)})`);
+        c.fillStyle = fade;
+        c.fillRect(0, 0, 128, 128);
+        return own(new T.CanvasTexture(canvas));
+      })();
+      const flat = own(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), cube = own(new T.BoxGeometry()), temp = new T.Object3D();
+      const glow = (colour2, opacity) => basic({ map: halo, color: colour2, opacity, blending: T.AdditiveBlending });
+      const many = (shape, material, rows, parent, order = 0) => {
+        if (!rows.length) return null;
+        const mesh = new T.InstancedMesh(shape, material, rows.length);
+        rows.forEach(([x, y, z, w, h, d, turn = 0], i) => {
+          temp.position.set(x, y, z);
+          temp.scale.set(w, h, d);
+          temp.rotation.set(0, turn, 0);
+          temp.updateMatrix();
+          mesh.setMatrixAt(i, temp.matrix);
+        });
+        mesh.frustumCulled = false;
+        mesh.renderOrder = order;
+        parent.add(mesh);
+        return mesh;
+      };
+      const inside = (p, ring) => {
+        let within = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const [ax, ay] = ring[i], [bx, by] = ring[j];
+          if (ay > p[1] !== by > p[1] && p[0] < (bx - ax) * (p[1] - ay) / (by - ay) + ax) within = !within;
+        }
+        return within;
+      };
+      const rings = buildings.map((b) => b.ring.map(put));
+      function lamps() {
+        const rows = [], roads = ways.map((w) => ({ line: w.line.map(put), half: w.width / 2 }));
+        const near = (p, a, b) => {
+          const [dx, dy] = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+          return far(p, [a[0] + dx * t, a[1] + dy * t]);
+        };
+        const free = (p) => !rings.some((ring) => inside(p, ring)) && !rows.some((q) => far(p, q) < LAMP.every * 0.6) && !roads.some((r) => r.line.some((b, i) => i && near(p, r.line[i - 1], b) < r.half + 0.4)) && !slots.some((s) => {
+          const [x, z] = [p[0] - s.at.x, p[1] - s.at.z], [c, n] = [Math.cos(s.angle), Math.sin(s.angle)];
+          return Math.abs(x * c - z * n) < s.l / 2 + 0.6 && Math.abs(x * n + z * c) < s.w / 2 + 0.6;
+        });
+        for (const { line, half } of roads) for (let i = 1; i < line.length; i++) {
+          const [a, b] = [line[i - 1], line[i]], long = far(a, b), n = [-(b[1] - a[1]) / long, (b[0] - a[0]) / long];
+          for (let d = Math.min(LAMP.every, long) / 2; d < long && rows.length < LAMP.most; d += LAMP.every) {
+            const at = (side) => [a[0] + (b[0] - a[0]) * d / long + n[0] * side, a[1] + (b[1] - a[1]) * d / long + n[1] * side];
+            const spot = [1, -1].map((side) => at(side * (half + 1.4))).find(free);
+            if (spot) rows.push(spot);
+          }
+        }
+        return rows;
+      }
+      let built = false, bays = null;
+      function buildNight() {
+        built = true;
+        const at = lamps(), pole = own(new T.MeshStandardMaterial({ color: 6122357, roughness: 0.6 })), bright = basic({ color: 16769712, transparent: false, depthWrite: true });
+        many(own(new T.CylinderGeometry(0.09, 0.14, 1, 8)), pole, at.map(([x, z]) => [x, LAMP.high / 2, z, 1, LAMP.high, 1]), night);
+        many(cube, bright, at.map(([x, z]) => [x, LAMP.high, z, 1.3, 0.16, 0.5]), night);
+        many(flat, glow(16761466, 0.75), at.map(([x, z]) => [x, 0.14, z, 32, 1, 32]), night, 5);
+        const shine = own(new T.SpriteMaterial({ map: halo, color: 16767392, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.8, toneMapped: false }));
+        for (const [x, z] of at) {
+          const light2 = new T.Sprite(shine);
+          light2.position.set(x, LAMP.high, z);
+          light2.scale.setScalar(4);
+          night.add(light2);
+        }
+        const panes = [];
+        rings.forEach((ring, k) => ring.forEach((a, i) => {
+          const b = ring[(i + 1) % ring.length], long = far(a, b), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          if (long < 6) return;
+          let n = [(b[1] - a[1]) / long, -(b[0] - a[0]) / long];
+          if (inside([mid[0] + n[0] * 0.05, mid[1] + n[1] * 0.05], ring)) n = [-n[0], -n[1]];
+          for (let d = 2.4; d < long - 1.6; d += 4) panes.push([a[0] + (b[0] - a[0]) * d / long + n[0] * 0.1, high(buildings[k]) - 0.8, a[1] + (b[1] - a[1]) * d / long + n[1] * 0.1, 2.4, 0.5, 0.06, Math.atan2(n[0], n[1])]);
+        }));
+        many(cube, basic({ color: 16766612, transparent: false, depthWrite: true }), panes, night);
+        const docks = slots.filter((s) => s.dock), out = (s, d) => [s.at.x + Math.cos(s.angle) * d, s.at.z - Math.sin(s.angle) * d];
+        const strips = many(cube, basic({ color: 16777215, transparent: false, depthWrite: true }), docks.map((s) => {
+          const [x, z] = out(s, -9.1);
+          return [x, 5.36, z, 0.1, 0.16, 2.3, s.angle];
+        }), night);
+        const pools = many(flat, glow(16777215, 0.45), docks.map((s) => {
+          const [x, z] = out(s, -4.5);
+          return [x, 0.15, z, 14, 1, 8, s.angle];
+        }), night, 5);
+        bays = strips && { docks, strips, pools };
+      }
+      const colour = new T.Color();
+      function states(all) {
+        if (!bays) return;
+        bays.docks.forEach((s, i) => {
+          const state = all[s.place]?.state, taken = state === "taken" || state === "other";
+          bays.strips.setColorAt(i, colour.set(!state ? 2239027 : taken ? 12576511 : 4780192));
+          bays.pools.setColorAt(i, colour.set(!state ? 0 : taken ? 9425151 : 3107669));
+        });
+        bays.strips.instanceColor.needsUpdate = bays.pools.instanceColor.needsUpdate = true;
+      }
+      const ribbons = [];
+      const drop = (group) => {
+        group.traverse((node) => {
+          if (node === group || node.isSprite) return;
+          node.geometry?.dispose();
+          node.material?.dispose();
+        });
+        group.clear();
+      };
+      function setFlows(rows) {
+        drop(flows);
+        ribbons.length = 0;
+        flows.visible = !!rows;
+        let left = 0;
+        const where = (place) => place === null ? gates.length === 1 ? gates[0].at : null : slots.find((s) => s.place === place), at = (p) => p && (Array.isArray(p) ? p : [p.x, p.y]);
+        const lines = (rows || []).slice().sort((a, b) => b.count - a.count).map((row, i) => {
+          const [a, b] = [at(where(row.from)), at(where(row.to))], line = i < ROUTES && a && b ? route(a, b) : null;
+          if (!line) left += row.count;
+          return line && { row, line: line.map(put) };
+        }).filter(Boolean);
+        const most = Math.max(1, ...lines.map((l) => l.row.count));
+        for (const { row, line } of lines) ribbon(line, row.from === null ? "in" : row.to === null ? "out" : "inside", row.count / most);
+        return left;
+      }
+      function ribbon(line, kind, share) {
+        for (let k = 0; k < 3; k++) {
+          const next = [line[0]];
+          for (let i = 1; i < line.length; i++) {
+            const [a, b] = [line[i - 1], line[i]], t = Math.min(0.25, 5 / (far(a, b) || 1)), on = (u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+            next.push(on(t), on(1 - t));
+          }
+          next.push(line.at(-1));
+          line = next;
+        }
+        const side = kind === "inside" ? 0 : 1.6, width = 0.9 + share * 0.9, position = [], uv = [], index = [];
+        let long = 0;
+        line.forEach((p, i) => {
+          const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], span = far(a, b) || 1, n = [-(b[1] - a[1]) / span, (b[0] - a[0]) / span];
+          if (i) long += far(p, line[i - 1]);
+          for (const s of [-1, 1]) {
+            position.push(p[0] + n[0] * (side + s * width / 2), 0.35, p[1] + n[1] * (side + s * width / 2));
+            uv.push(long, (s + 1) / 2);
+          }
+          if (i) index.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2);
+        });
+        const shape = new T.BufferGeometry();
+        shape.setAttribute("position", new T.Float32BufferAttribute(position, 3));
+        shape.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+        shape.setIndex(index);
+        const material = new T.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: T.DoubleSide,
+          blending: T.AdditiveBlending,
+          uniforms: { time: { value: 0 }, tone: { value: new T.Color(FLOWS[kind]) }, gap: { value: long / Math.max(1, Math.round(long / 60)) }, share: { value: 0.35 + share * 0.65 } },
+          vertexShader: "varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+          fragmentShader: `varying vec2 v; uniform float time, gap, share; uniform vec3 tone;
+                    void main() { float edge = smoothstep(0., .5, 1. - abs(v.y * 2. - 1.)), f = fract((v.x - time * 14.) / gap), head = pow(f, 5.) * (1. - smoothstep(.93, 1., f));
+                        gl_FragColor = vec4(mix(tone, vec3(1.), head * .4), edge * share * (.3 + head)); }`
+        });
+        const mesh = new T.Mesh(shape, material);
+        mesh.renderOrder = 8;
+        flows.add(mesh);
+        ribbons.push(material);
+      }
+      const waves = [];
+      let signs = [];
+      function setAlerts(rows) {
+        drop(alerts);
+        waves.length = 0;
+        signs = [];
+        alerts.visible = !!rows;
+        const places = /* @__PURE__ */ new Map();
+        for (const row of rows || []) {
+          const s = row.place === null ? null : slots.find((slot) => slot.place === row.place), gate = row.place === null && gates.length === 1 ? put(gates[0].at) : null;
+          if (!s && !gate) continue;
+          const known = places.get(row.place) || { at: s ? s.at.clone() : new T.Vector3(gate[0], 0, gate[1]), kind: row.kind, texts: [] };
+          if (row.kind === "stay") known.kind = "stay";
+          known.texts.push(row.text);
+          places.set(row.place, known);
+        }
+        places.forEach(({ at, kind, texts }, place) => {
+          const tone = ALERTS[kind] || ALERTS.late;
+          const pillar = new T.Mesh(new T.CylinderGeometry(3, 3, 16, 40, 1, true), new T.ShaderMaterial({
+            transparent: true,
+            depthWrite: false,
+            side: T.DoubleSide,
+            blending: T.AdditiveBlending,
+            uniforms: { tone: { value: new T.Color(tone) } },
+            vertexShader: "varying float h; void main() { h = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+            fragmentShader: "varying float h; uniform vec3 tone; void main() { gl_FragColor = vec4(tone, (1. - h) * (1. - h) * .6); }"
+          }));
+          pillar.position.copy(at).setY(8);
+          pillar.renderOrder = 6;
+          alerts.add(pillar);
+          for (let i = 0; i < 3; i++) {
+            const wave = new T.Mesh(new T.RingGeometry(0.92, 1, 56).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: tone, transparent: true, depthWrite: false, toneMapped: false, side: T.DoubleSide }));
+            wave.position.copy(at).setY(0.25);
+            wave.renderOrder = 7;
+            alerts.add(wave);
+            waves.push({ wave, begins: i / 3 });
+          }
+          signs.push({ id: "a" + place, text: texts.join(" \xB7 "), tone: kind === "stay" ? "#b42318" : "#a84a08", at: at.clone().setY(10.5) });
+        });
+        step(performance.now());
+      }
+      let look = "day";
+      const day = { field: surface.material("field").color.clone(), paint: surface.material("paint").color.clone() };
+      function light() {
+        const next = night.visible ? "night" : flows.visible || alerts.visible ? "dim" : "day";
+        if (next === look) return;
+        look = next;
+        const l = LOOKS[look], tint = surface.rgb;
+        scene.background = tint(l.sky);
+        scene.fog.color.copy(scene.background);
+        scene.environmentIntensity = l.env;
+        hemi.intensity = l.hemi;
+        sun.intensity = l.sun;
+        sun.color.copy(tint(l.light));
+        surface.material("field").color.copy(day.field).lerp(surface.rgb(2765888), l.field);
+        surface.material("paint").color.copy(day.paint).multiplyScalar(l.paint);
+      }
+      function step(now) {
+        const time = still.matches ? 2 : now / 1e3;
+        for (const material of ribbons) material.uniforms.time.value = time;
+        for (const { wave, begins } of waves) {
+          const t = (time * 0.45 + begins) % 1;
+          wave.scale.setScalar(2 + t * 11);
+          wave.material.opacity = (1 - t) * 0.9;
+        }
+      }
+      const changed = (answer) => {
+        light();
+        requestDraw();
+        return answer;
+      };
+      return {
+        states,
+        step,
+        signs: () => signs,
+        dark: () => look !== "day",
+        /** Whether something is moving by itself. */
+        alive: () => !still.matches && (ribbons.length > 0 || waves.length > 0),
+        setNight(on, all) {
+          if (on && !built) buildNight();
+          night.visible = on;
+          states(all);
+          changed();
+        },
+        setFlows: (rows) => changed(setFlows(rows)),
+        setAlerts: (rows) => changed(setAlerts(rows)),
+        drawn: () => ({ night: night.visible, flows: ribbons.length, alerts: signs.length }),
+        dispose() {
+          drop(flows);
+          drop(alerts);
+          night.traverse((node) => node.isInstancedMesh && node.dispose());
+          owned.forEach((thing) => thing.dispose());
+        }
+      };
+    };
+  })(scope2.THREE, scope2.STwin);
+  (function(T, sdk) {
+    "use strict";
+    const WIDTHS = { road: 7, driveway: 6, service: 5, parking_aisle: 4.5, footway: 2, path: 1.5, steps: 2 };
+    const WALKS = ["footway", "path", "steps"];
+    const COLOURS = { free: 2466650, taken: 3107839, other: 8094868, closed: 5857643 };
+    const KEPT = 16612884, PICKED = 1692659;
+    const BUILDING = 7.5, FENCE = 2.2, DOCK = 1.1;
+    const LONG = { trailer: 13.6, container: 12.3, truck: 10.7, other: 13.6 }, TRACTOR = 3.1;
+    const TIMES = 300, NAMES = 60, NAMES_WITHIN = 130;
+    const LAYER = { area: 0.01, way: 0.03, mark: 0.05, slot: 0.06, line: 0.08, code: 0.1, pick: 0.12 };
+    const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const meets = (a, b, c, d) => cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0;
+    const inside = (p, ring) => {
+      let within = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [ax, ay] = ring[i], [bx, by] = ring[j];
+        if (ay > p[1] !== by > p[1] && p[0] < (bx - ax) * (p[1] - ay) / (by - ay) + ax) within = !within;
+      }
+      return within;
+    };
+    const area = (ring) => Math.abs(ring.reduce((sum, p, i) => sum + p[0] * ring[(i + 1) % ring.length][1] - ring[(i + 1) % ring.length][0] * p[1], 0)) / 2;
+    const boxOf = (points) => points.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]);
+    const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    sdk.yardRoads = function(plan) {
+      const outdoor = plan.outdoor || {}, joints = [], edges = [];
+      const lines = (outdoor.ways || []).filter((way) => !WALKS.includes(way.kind) && way.line.length > 1);
+      const walls = [
+        ...(outdoor.buildings || []).map((b) => [...b.polygon, b.polygon[0]]),
+        ...(plan.warehouses || []).filter((w) => w.outline).map((w) => [...w.outline, w.outline[0]]),
+        ...(outdoor.barriers || []).map((b) => b.line)
+      ].filter((line) => line.length > 1 && line[0]);
+      const joint = (p) => {
+        const known = joints.findIndex((q) => far(p, q) < 1500);
+        return known >= 0 ? known : joints.push(p) - 1;
+      };
+      const segments = lines.flatMap((way) => way.line.slice(1).map((b, i) => ({ a: way.line[i], b, oneWay: way.one_way, cuts: [] })));
+      const foot = (p, { a, b }) => {
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+        return { at: [a[0] + dx * t, a[1] + dy * t], t };
+      };
+      for (const one of segments) for (const other of segments) {
+        if (one === other) continue;
+        for (const end of [other.a, other.b]) {
+          const near = foot(end, one);
+          if (far(near.at, end) < 3e3 && near.t > 0 && near.t < 1) one.cuts.push(near.t);
+        }
+        if (meets(one.a, one.b, other.a, other.b)) one.cuts.push(cross(other.a, other.b, one.a) / (cross(other.a, other.b, one.a) - cross(other.a, other.b, one.b)));
+      }
+      const at = ({ a, b }, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      for (const segment of segments) {
+        const cuts = [0, ...segment.cuts.sort((p, q) => p - q), 1];
+        for (let i = 1; i < cuts.length; i++) {
+          const from = joint(at(segment, cuts[i - 1])), to = joint(at(segment, cuts[i]));
+          if (from !== to) edges.push({ from, to, a: joints[from], b: joints[to], oneWay: segment.oneWay });
+        }
+      }
+      const clear = (p, q) => !walls.some((line) => line.slice(1).some((b, i) => meets(p, q, line[i], b)));
+      const reach = (p) => edges.map((edge, index) => ({ edge, index, ...foot(p, edge) })).map((row) => ({ ...row, away: far(p, row.at) })).sort((a, b) => a.away - b.away).slice(0, 12).find((row) => clear(p, row.at)) || null;
+      return {
+        clear,
+        route(from, to) {
+          const start = reach(from), end = reach(to);
+          if (!start || !end) return null;
+          const cost = /* @__PURE__ */ new Map(), before = /* @__PURE__ */ new Map(), done = /* @__PURE__ */ new Set();
+          const offer = (node, value, previous) => value < (cost.get(node) ?? Infinity) && (cost.set(node, value), before.set(node, previous));
+          offer(start.edge.to, far(start.at, start.edge.b), null);
+          if (!start.edge.oneWay) offer(start.edge.from, far(start.at, start.edge.a), null);
+          const last = () => Math.min(...[[end.edge.from, end.edge.a], ...end.edge.oneWay ? [] : [[end.edge.to, end.edge.b]]].map(([node, p]) => (cost.get(node) ?? Infinity) + far(p, end.at)));
+          let direct = Infinity;
+          if (start.index === end.index && (!start.edge.oneWay || end.t >= start.t)) direct = far(start.at, end.at);
+          for (; ; ) {
+            let node = null;
+            cost.forEach((value, id) => {
+              if (!done.has(id) && (node === null || value < cost.get(node))) node = id;
+            });
+            if (node === null || cost.get(node) > Math.min(direct, last())) break;
+            done.add(node);
+            for (const edge of edges) {
+              const next = edge.from === node ? edge.to : edge.to === node && !edge.oneWay ? edge.from : null;
+              if (next !== null) offer(next, cost.get(node) + far(joints[node], joints[next]), node);
+            }
+          }
+          const total = last();
+          if (!Number.isFinite(Math.min(direct, total))) return null;
+          const middle = [];
+          if (total < direct) {
+            const back = [end.edge.from, end.edge.to].filter((id) => id === end.edge.from || !end.edge.oneWay).sort((a, b) => (cost.get(a) ?? Infinity) + far(joints[a], end.at) - (cost.get(b) ?? Infinity) - far(joints[b], end.at))[0];
+            for (let node = back; node !== null && node !== void 0; node = before.get(node)) middle.unshift(joints[node]);
+          }
+          return [from, start.at, ...middle, end.at, to].filter((p, i, all) => !i || far(p, all[i - 1]) > 1);
+        }
+      };
+    };
+    sdk.yardBuildings = function(plan) {
+      const halls = (plan.warehouses || []).filter((w) => w.outline).map((w) => ({ id: "w" + w.id, name: w.name, ring: w.outline, inside: w.inside || null }));
+      const others = (plan.outdoor?.buildings || []).filter((b) => b.polygon.length > 2).flatMap((b) => {
+        const mine = halls.filter((h) => inside(h.ring.reduce((m, p) => [m[0] + p[0] / h.ring.length, m[1] + p[1] / h.ring.length], [0, 0]), b.polygon));
+        const covered = mine.reduce((sum, h) => sum + area(h.ring), 0) / (area(b.polygon) || 1);
+        return covered > 0.5 ? [] : [{ id: null, name: b.name || "", ring: b.polygon, inside: null, behind: covered > 0 }];
+      });
+      return [...halls, ...others];
+    };
+    function drawUnit(kind, attached, kit, surface) {
+      const { box, tube, node, group, low } = kit, dark = 2634042, metal = 5398900, light = 11713986, wheel = sdk.wheels({ group, tube, low });
+      const wheels = (zs) => {
+        for (const side of [-1, 1]) for (const z of zs) wheel(node, side, 1.1, -0.596, z, 0.504, 0.4);
+      };
+      const tail = () => {
+        box(node, dark, 0, -0.55, 0.1, 2.3, 0.12, 0.1);
+        for (const side of [-1, 1]) {
+          box(node, dark, side * 0.8, -0.35, 0.12, 0.09, 0.5, 0.09);
+          box(node, "brake", side * 1.05, -0.16, 0.02, 0.3, 0.1, 0.03);
+          box(node, 1580065, side * 1.05, -0.62, 0.55, 0.5, 0.6, 0.04);
+        }
+      };
+      const doors = (colour, height) => {
+        for (const side of [-1, 1]) {
+          box(node, colour, side * 0.63, height / 2, 0.02, 1.22, height - 0.1, 0.05);
+          for (const x of [0.35, 0.95]) box(node, light, side * x, height / 2, -0.025, 0.035, height - 0.2, 0.035);
+        }
+      };
+      if (kind === "other") return void box(node, "shade", 0, 0.55, 6.8, 2.5, 3.3, 13.6);
+      if (kind === "truck") {
+        box(node, dark, 0, -0.4, 5.3, 1.95, 0.34, 9.8);
+        box(node, metal, 0, -0.11, 4, 2.5, 0.22, 8);
+        box(node, 15330541, 0, 1.4, 4.05, 2.55, 2.75, 7.95);
+        for (const side of [-1, 1]) for (const y of [0.02, 2.77]) box(node, light, side * 1.28, y, 4.05, 0.05, 0.09, 8);
+        doors(14541540, 2.75);
+        tail();
+        wheels([1.04, 2.1, 9.61]);
+        sdk.cab(node, { ...kit, surface });
+        return;
+      }
+      const long = LONG[kind], boxed = kind === "container";
+      for (const side of [-1, 1]) box(node, dark, side * 0.5, -0.32, long / 2, 0.14, 0.4, long - 0.2);
+      for (let z = 0.6; z < long; z += 2.4) box(node, dark, 0, -0.24, z, 2.4, 0.12, 0.12);
+      if (boxed) {
+        const paint = 3108751, edge = 2381939;
+        box(node, paint, 0, 1.3, long / 2, 2.36, 2.55, long - 0.1);
+        for (const side of [-1, 1]) {
+          for (let z = 0.35; z < long - 0.2; z += 0.3) box(node, edge, side * 1.195, 1.3, z, 0.05, 2.35, 0.13);
+          for (const y of [0.04, 2.56]) box(node, edge, side * 1.2, y, long / 2, 0.09, 0.14, long);
+          for (const z of [0.08, long - 0.08]) box(node, edge, side * 1.18, 1.3, z, 0.12, 2.6, 0.16);
+        }
+        for (let z = 0.5; z < long - 0.3; z += 0.6) box(node, edge, 0, 2.585, z, 2.2, 0.03, 0.24);
+        doors(paint, 2.6);
+      } else {
+        box(node, 15133678, 0, 1.38, long / 2, 2.54, 2.72, long - 0.08);
+        for (const side of [-1, 1]) {
+          for (const y of [0.03, 2.75]) box(node, light, side * 1.275, y, long / 2, 0.04, 0.1, long);
+          for (let z = 1.2; z < long - 0.4; z += 1.2) box(node, 13949919, side * 1.272, 1.38, z, 0.012, 2.6, 0.05);
+          box(node, 13226454, side * 1.2, -0.42, 6.9, 0.03, 0.62, 5.4);
+        }
+        box(node, light, 0, 1.4, long - 0.03, 2.5, 2.7, 0.04);
+        doors(14541540, 2.72);
+      }
+      tail();
+      wheels([1.5, 2.8]);
+      if (!attached) {
+        for (const side of [-1, 1]) {
+          box(node, metal, side * 0.75, -0.62, long - 2.7, 0.14, 0.86, 0.14);
+          box(node, dark, side * 0.75, -1.06, long - 2.7, 0.34, 0.05, 0.34);
+        }
+        return;
+      }
+      const ahead = long + TRACTOR - 10.62, cab = group(node, 0, 0, ahead);
+      box(cab, dark, 0, -0.42, 7.1, 0.95, 0.3, 6.6);
+      box(cab, metal, 0, -0.16, 5.9, 1, 0.12, 1.1);
+      for (const side of [-1, 1]) for (const z of [5.3, 6.6, 9.61]) wheel(cab, side, 1.1, -0.596, z, 0.504, 0.4);
+      sdk.cab(cab, { ...kit, node: cab, surface });
+    }
+    function roundedBox() {
+      const shape = new T.BoxGeometry(1, 1, 1, 4, 4, 4), { position, normal } = shape.attributes, core = new T.Vector3(), edge = new T.Vector3();
+      for (let i = 0; i < position.count; i++) {
+        core.fromBufferAttribute(position, i);
+        edge.copy(core).clampScalar(-0.44, 0.44);
+        core.sub(edge).normalize();
+        normal.setXYZ(i, core.x, core.y, core.z);
+        edge.addScaledVector(core, 0.06);
+        position.setXYZ(i, edge.x, edge.y, edge.z);
+      }
+      return shape;
+    }
+    sdk.createYard = function(host, plan, options = {}) {
+      const low = host.clientWidth < 720, still = matchMedia("(prefers-reduced-motion: reduce)");
+      const outdoor = plan.outdoor || {}, buildings = sdk.yardBuildings(plan), roads = sdk.yardRoads(plan);
+      const slots = [
+        ...(plan.spots || []).map((s) => ({ place: s.place, code: s.code, x: s.x, y: s.y, turn: s.rotation, length: s.length, width: s.width, loose: s.default_size })),
+        ...(plan.warehouses || []).flatMap((w) => (w.docks || []).map((d) => {
+          const bay = d.bay || { x: d.x, y: d.y, rotation: d.rotation || 0 };
+          return { place: d.place, code: d.code, x: bay.x, y: bay.y, turn: bay.rotation, length: 16500, width: Math.min(Math.max(d.width || 3400, 2800), 4200), dock: true };
+        }))
+      ];
+      const corners = (s) => {
+        const a = s.turn * Math.PI / 180, [c, n] = [Math.cos(a), Math.sin(a)];
+        return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [s.x + (i * s.length * c - j * s.width * n) / 2, s.y + (i * s.length * n + j * s.width * c) / 2]);
+      };
+      const everything = [
+        ...(outdoor.areas || []).flatMap((a) => a.polygon),
+        ...(outdoor.ways || []).flatMap((w) => w.line),
+        ...(outdoor.barriers || []).flatMap((b) => b.line),
+        ...(outdoor.gates || []).map((g) => g.at),
+        ...buildings.flatMap((b) => b.ring),
+        ...slots.flatMap(corners)
+      ];
+      const bounds = everything.length ? boxOf(everything) : [-5e4, -5e4, 5e4, 5e4];
+      const middle = [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2];
+      const size = Math.max(40, (bounds[2] - bounds[0]) / 1e3, (bounds[3] - bounds[1]) / 1e3);
+      const put = (p) => [(p[0] - middle[0]) / 1e3, (p[1] - middle[1]) / 1e3];
+      const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(low ? 1.45 : 1.65, devicePixelRatio));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      const surface = sdk.surfaces(renderer, low), scene = new T.Scene(), camera = new T.PerspectiveCamera(45, 1, 0.3, size * 12 + 400);
+      const sky = surface.rgb(13162723);
+      scene.background = sky;
+      scene.fog = new T.Fog(sky, size * 2.5 + 100, size * 9 + 300);
+      scene.environment = surface.environment();
+      scene.environmentIntensity = 0.45;
+      host.append(renderer.domElement);
+      renderer.domElement.style.touchAction = "none";
+      const controls = new T.OrbitControls(camera, renderer.domElement);
+      Object.assign(controls, { maxPolarAngle: 1.52, minDistance: 3, maxDistance: size * 4 + 60, zoomToCursor: true, screenSpacePanning: false });
+      const sun = new T.DirectionalLight(surface.rgb(16772563), 1), range = size * 0.75 + 10;
+      sun.position.set(-size * 0.5, size * 0.9 + 20, size * 0.45);
+      sun.castShadow = true;
+      sun.shadow.mapSize.setScalar(low ? 2048 : 4096);
+      sun.shadow.bias = -2e-4;
+      sun.shadow.normalBias = 0.05;
+      Object.assign(sun.shadow.camera, { left: -range, right: range, top: range, bottom: -range, near: 1, far: size * 3 + 100 });
+      const hemi = new T.HemisphereLight(surface.rgb(15332607), surface.rgb(7828330), 0.65);
+      scene.add(hemi, sun);
+      const shapes = { box: new T.BoxGeometry(), tube: new T.CylinderGeometry(0.5, 0.5, 1, 16), rounded: roundedBox() };
+      const owned = new Set(Object.values(shapes)), names = /* @__PURE__ */ new Set();
+      surface.finish("shade", { color: surface.rgb(COLOURS.other), transparent: true, opacity: 0.55, roughness: 0.8, depthWrite: false });
+      surface.finish("mesh", { color: surface.rgb(9279390), transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false });
+      surface.finish("field", { color: surface.rgb(9411206), roughness: 1 });
+      const tar = surface.material(surface.ground(true));
+      tar.map.repeat.set(2.5, 2.5);
+      surface.finish("road", { map: tar.map, color: surface.rgb(11120051), roughness: 0.95 });
+      surface.finish("yard", { map: tar.map, color: surface.rgb(16777215), roughness: 0.96 });
+      surface.finish("walk", { color: surface.rgb(10196879), roughness: 0.95 });
+      surface.finish("barred", { color: surface.rgb(11817563), roughness: 0.95 });
+      surface.finish("roof", { color: surface.rgb(11187128), roughness: 0.8 });
+      surface.finish("wall", { color: surface.rgb(12831953), roughness: 0.62, metalness: 0.12 });
+      surface.finish("plinth", { color: surface.rgb(8553605), roughness: 0.9 });
+      surface.finish("paint", { color: surface.rgb(15790056) }, true);
+      function parts() {
+        const rows = /* @__PURE__ */ new Map(), temp = new T.Object3D(), root = new T.Matrix4();
+        const add = (matrix, kind, key2, rx, ry, rz) => {
+          temp.updateMatrix();
+          if (!rows.has(key2)) rows.set(key2, []);
+          rows.get(key2).push({ kind, matrix: matrix.clone().multiply(temp.matrix) });
+        };
+        const geometry = (frame2, kind, key2, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) => {
+          temp.position.set(x, y, z);
+          temp.rotation.set(rx, ry, rz);
+          temp.scale.set(w, h, d);
+          add(frame2.matrix, kind, key2);
+        };
+        const kit = {
+          low: true,
+          node: { matrix: root },
+          geometry,
+          group: (frame2, x = 0, y = 0, z = 0) => ({ matrix: frame2.matrix.clone().multiply(new T.Matrix4().makeTranslation(x, y, z)) }),
+          box: (frame2, key2, ...rest) => geometry(frame2, "box", key2, ...rest),
+          tube: (frame2, key2, x, y, z, r, h, axis) => geometry(frame2, "tube", key2, x, y, z, r * 2, h, r * 2, axis === "z" ? Math.PI / 2 : 0, 0, axis === "x" ? Math.PI / 2 : 0),
+          beam: (frame2, key2, a, b, w) => {
+            const from = new T.Vector3(...a), to = new T.Vector3(...b);
+            temp.position.lerpVectors(from, to, 0.5);
+            temp.scale.set(w, to.distanceTo(from), w);
+            temp.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), to.sub(from).normalize());
+            add(frame2.matrix, "box", key2);
+          },
+          /** @returns one geometry for each material */
+          merged: () => [...rows].map(([key2, list]) => ({ key: key2, shape: merge(list) }))
+        };
+        return kit;
+      }
+      function merge(list) {
+        const plain = Object.fromEntries(Object.entries(shapes).map(([kind, shape]) => [kind, shape.toNonIndexed()]));
+        const total = list.reduce((sum, { kind }) => sum + plain[kind].attributes.position.count, 0);
+        const [position, normal, uv] = [new Float32Array(total * 3), new Float32Array(total * 3), new Float32Array(total * 2)];
+        let at = 0;
+        for (const { kind, matrix } of list) {
+          const one = plain[kind].clone().applyMatrix4(matrix);
+          position.set(one.attributes.position.array, at * 3);
+          normal.set(one.attributes.normal.array, at * 3);
+          uv.set(one.attributes.uv.array, at * 2);
+          at += one.attributes.position.count;
+        }
+        return buffer(position, normal, uv);
+      }
+      function buffer(position, normal, uv) {
+        const shape = new T.BufferGeometry();
+        shape.setAttribute("position", new T.Float32BufferAttribute(position, 3));
+        shape.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
+        shape.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+        owned.add(shape);
+        return shape;
+      }
+      const show = (shape, key2, { cast = false, receive = true, parent = scene } = {}) => {
+        const mesh = new T.Mesh(shape, surface.material(key2));
+        mesh.castShadow = cast;
+        mesh.receiveShadow = receive;
+        mesh.matrixAutoUpdate = false;
+        parent.add(mesh);
+        return mesh;
+      };
+      const stand = (kit, options2) => kit.merged().map(({ key: key2, shape }) => show(shape, key2, options2));
+      const flats = /* @__PURE__ */ new Map();
+      const flat = (key2, y, triangles) => {
+        const id = key2 + "|" + y;
+        if (!flats.has(id)) flats.set(id, { key: key2, y, points: [] });
+        for (const p of triangles) flats.get(id).points.push(p);
+      };
+      const polygon = (key2, y, ring) => {
+        const points = ring.map((p) => new T.Vector2(...p));
+        for (const face of T.ShapeUtils.triangulateShape(T.ShapeUtils.isClockWise(points) ? points.reverse() : points, [])) flat(key2, y, face.map((i) => [points[i].x, points[i].y]));
+      };
+      const strip = (key2, y, a, b, width) => {
+        const long = far(a, b);
+        if (long < 0.01) return;
+        const [nx, ny] = [-(b[1] - a[1]) / long * (width / 2), (b[0] - a[0]) / long * (width / 2)];
+        const [p, q, r, s] = [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]];
+        flat(key2, y, [p, q, r, p, r, s]);
+      };
+      const disc = (key2, y, [x, z], r) => {
+        for (let i = 0; i < 16; i++) flat(key2, y, [[x, z], ...[i, i + 1].map((k) => [x + Math.cos(k * Math.PI / 8) * r, z + Math.sin(k * Math.PI / 8) * r])]);
+      };
+      const dashes = (key2, y, line, width, dash, gap) => {
+        let rest = dash, on = true;
+        for (let i = 1; i < line.length; i++) {
+          let a = line[i - 1];
+          for (let left = far(a, line[i]); left > 0.01; ) {
+            const step = Math.min(rest, left), t = step / left, b = [a[0] + (line[i][0] - a[0]) * t, a[1] + (line[i][1] - a[1]) * t];
+            if (on) strip(key2, y, a, b, width);
+            [a, left, rest] = [b, left - step, rest - step];
+            if (rest < 0.01) [on, rest] = [!on, on ? gap : dash];
+          }
+        }
+      };
+      const reachOut = size * 8 + 300;
+      const field = show(new T.PlaneGeometry(reachOut, reachOut).rotateX(-Math.PI / 2).translate(0, -0.03, 0), "field");
+      owned.add(field.geometry);
+      const floor = 14;
+      const base = [put([bounds[0], bounds[1]]), put([bounds[2], bounds[3]])];
+      polygon("yard", 0, [[base[0][0] - floor, base[0][1] - floor], [base[1][0] + floor, base[0][1] - floor], [base[1][0] + floor, base[1][1] + floor], [base[0][0] - floor, base[1][1] + floor]]);
+      for (const a of outdoor.areas || []) if (a.polygon.length > 2) polygon(a.kind === "footway" ? "walk" : a.kind === "no_go" || a.kind === "no_walk" ? "barred" : "road", LAYER.area, a.polygon.map(put));
+      for (const way of outdoor.ways || []) {
+        const line = way.line.map(put), walk = WALKS.includes(way.kind), width = WIDTHS[way.kind] || 5, y = walk ? LAYER.area + 0.01 : LAYER.way;
+        line.forEach((p, i) => {
+          if (i) strip(walk ? "walk" : "road", y, line[i - 1], p, width);
+          disc(walk ? "walk" : "road", y, p, width / 2);
+        });
+        if (walk || !["road", "driveway"].includes(way.kind)) continue;
+        if (!way.one_way) dashes("paint", LAYER.mark, line, 0.14, 2.4, 2.4);
+        else for (let i = 1; i < line.length; i++) {
+          const [a, b] = [line[i - 1], line[i]], long = far(a, b), [ux, uy] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
+          const on = (d, side) => [a[0] + ux * d - uy * side, a[1] + uy * d + ux * side];
+          for (let d = 9; d < long - 3; d += 18) {
+            strip("paint", LAYER.mark, on(d - 1.8, 0), on(d + 0.6, 0), 0.22);
+            flat("paint", LAYER.mark, [on(d + 1.6, 0), on(d + 0.3, 0.55), on(d + 0.3, -0.55)]);
+          }
+        }
+      }
+      for (const s of slots) {
+        const ring = corners(s).map(put);
+        ring.forEach((p, i) => s.loose ? dashes("paint", LAYER.line, [p, ring[(i + 1) % 4]], 0.12, 0.9, 0.6) : strip("paint", LAYER.line, p, ring[(i + 1) % 4], 0.14));
+      }
+      flats.forEach(({ key: key2, y, points }) => {
+        const position = [], normal = [], uv = [];
+        for (let i = 0; i < points.length; i += 3) {
+          const face = cross(points[i], points[i + 1], points[i + 2]) > 0 ? [points[i], points[i + 2], points[i + 1]] : [points[i], points[i + 1], points[i + 2]];
+          for (const p of face) {
+            position.push(p[0], y, p[1]);
+            normal.push(0, 1, 0);
+            uv.push(p[0] / 25, p[1] / 25);
+          }
+        }
+        const mesh = show(buffer(position, normal, uv), key2);
+        mesh.userData.ground = true;
+      });
+      flats.clear();
+      const CELL = [160, 64], ACROSS = 12, DOWN = 32;
+      const written = [];
+      const write = (text, matrix, on) => written.push({ text: String(text).slice(0, 14), matrix, on });
+      const place3 = (x, y, z, rotation, w, h) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(rotation), new T.Vector3(w, h, 1));
+      const codeMeshes = [];
+      function lettered(canvas2, shape) {
+        const map = new T.CanvasTexture(canvas2);
+        map.colorSpace = T.SRGBColorSpace;
+        map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const mesh = new T.Mesh(shape, new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, side: T.DoubleSide }));
+        mesh.renderOrder = 3;
+        codeMeshes.push(mesh);
+        return mesh;
+      }
+      function drawCodes() {
+        for (let from = 0; from < written.length; from += ACROSS * DOWN) {
+          const some = written.slice(from, from + ACROSS * DOWN), canvas2 = document.createElement("canvas"), tall = Math.ceil(some.length / ACROSS);
+          canvas2.width = CELL[0] * ACROSS;
+          canvas2.height = CELL[1] * tall;
+          const c = canvas2.getContext("2d"), position = [], normal = [], uv = [], p = new T.Vector3();
+          Object.assign(c, { font: "700 44px system-ui, sans-serif", textAlign: "center", textBaseline: "middle", fillStyle: "#ffffff" });
+          some.forEach(({ text, matrix }, i) => {
+            const [col, row] = [i % ACROSS, Math.floor(i / ACROSS)];
+            c.fillText(text, (col + 0.5) * CELL[0], (row + 0.53) * CELL[1], CELL[0] - 8);
+            for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
+              p.set(u - 0.5, v - 0.5, 0).applyMatrix4(matrix);
+              position.push(p.x, p.y, p.z);
+              normal.push(0, 1, 0);
+              uv.push((col + u) / ACROSS, 1 - (row + 1 - v) / tall);
+            }
+          });
+          scene.add(lettered(canvas2, buffer(position, normal, uv)));
+        }
+      }
+      const roofs = new T.Group(), halls = new T.Group(), picks = [];
+      scene.add(roofs, halls);
+      const frameOf = (x, z, angle) => ({ matrix: new T.Matrix4().makeRotationY(angle).setPosition(x, 0, z) });
+      const wallFrame = (a, b, ring) => {
+        const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], long = far(a, b), n = [(b[1] - a[1]) / long, -(b[0] - a[0]) / long];
+        const out = inside([mid[0] + n[0] * 0.05, mid[1] + n[1] * 0.05], ring) ? [-n[0], -n[1]] : n;
+        return { frame: frameOf(mid[0], mid[1], Math.atan2(out[0], out[1])), long };
+      };
+      const walls = parts();
+      for (const b of buildings) {
+        const ring = b.ring.map(put), high = b.behind ? BUILDING - 0.6 : BUILDING;
+        ring.forEach((a, i) => {
+          const next = ring[(i + 1) % ring.length];
+          if (far(a, next) < 0.05) return;
+          const { frame: frame2, long } = wallFrame(a, next, ring);
+          walls.box(frame2, "plinth", 0, DOCK / 2, -0.1, long + 0.1, DOCK, 0.32);
+          walls.box(frame2, "wall", 0, (high + DOCK) / 2, -0.1, long, high - DOCK, 0.2);
+          walls.box(frame2, 1653849, 0, high + 0.05, -0.08, long + 0.24, 0.22, 0.36);
+          for (let x = -long / 2 + 0.4; x < long / 2 - 0.2; x += 0.8) walls.box(frame2, 11187643, x, (high + DOCK) / 2, 0.015, 0.09, high - DOCK, 0.05);
+        });
+        const top2 = new T.Shape(ring.map((p) => new T.Vector2(p[0], -p[1])));
+        const roof = new T.ShapeGeometry(top2).rotateX(-Math.PI / 2).translate(0, high, 0);
+        owned.add(roof);
+        const over = b.inside ? roofs : scene;
+        show(roof, "roof", { cast: true, parent: over });
+        const pick = { id: b.id, ring, high, opens: !!b.inside };
+        if (b.id) picks.push(pick);
+        if (b.name) {
+          const [x1, y1, x2, y2] = boxOf(ring), upright = y2 - y1 > (x2 - x1) * 1.6, room = upright ? y2 - y1 : x2 - x1;
+          const wide = Math.min(room * 0.7, 26), sheet = document.createElement("canvas"), c = sheet.getContext("2d");
+          [sheet.width, sheet.height] = [1024, 160];
+          Object.assign(c, { fillStyle: "#193c59", font: "700 104px system-ui, sans-serif", textAlign: "center", textBaseline: "middle" });
+          c.fillText(b.name, 512, 84, 1004);
+          const shape = new T.PlaneGeometry(wide, wide / 6.4).rotateX(-Math.PI / 2).rotateY(upright ? Math.PI / 2 : 0).translate((x1 + x2) / 2, high + 0.08, (y1 + y2) / 2);
+          owned.add(shape);
+          over.add(lettered(sheet, shape));
+        }
+        if (b.inside) {
+          polygon("plinth", DOCK, ring);
+          const racks = parts();
+          for (const s of b.inside) {
+            const [p, q, r] = s.polygon.map(put), long = far(p, q), deep = far(q, r), frame2 = racks.group(frameOf((p[0] + r[0]) / 2, (p[1] + r[1]) / 2, -Math.atan2(q[1] - p[1], q[0] - p[0])), 0, DOCK, 0);
+            if (s.kind === "wall") racks.box(frame2, "wall", 0, 1.5, 0, long, 3, deep);
+            else if (s.kind === "area") racks.box(frame2, 10465470, 0, 0.03, 0, long, 0.05, deep);
+            else {
+              for (const x of [-1, 1]) for (const z of [-1, 1]) racks.box(frame2, 1397630, x * (long / 2 - 0.05), 2, z * (deep / 2 - 0.05), 0.1, 4, 0.1);
+              for (const y of [0.3, 1.6, 2.9]) {
+                racks.box(frame2, 11713986, 0, y, 0, long, 0.05, deep);
+                for (const z of [-1, 1]) racks.box(frame2, 15426596, 0, y, z * (deep / 2 - 0.03), long, 0.13, 0.06);
+              }
+            }
+          }
+          stand(racks, { cast: true, parent: halls });
+        }
+      }
+      flats.forEach(({ key: key2, y, points }) => {
+        const position = points.flatMap((p) => [p[0], y, p[1]]);
+        for (let i = 0; i < points.length; i += 3) if (cross(points[i], points[i + 1], points[i + 2]) > 0) for (let k = 0; k < 3; k++) [position[i * 3 + 3 + k], position[i * 3 + 6 + k]] = [position[i * 3 + 6 + k], position[i * 3 + 3 + k]];
+        show(buffer(position, points.flatMap(() => [0, 1, 0]), points.flatMap((p) => [p[0] / 5, p[1] / 5])), key2, { parent: halls });
+      });
+      const angleOf = (turn) => -turn * Math.PI / 180;
+      const pads = parts();
+      for (const s of slots) {
+        const [x, z] = put([s.x, s.y]), a = s.turn * Math.PI / 180, out = [Math.cos(a), Math.sin(a)];
+        const front = s.length / 2e3 - 0.95, wide = Math.min(3, s.width / 1e3 * 0.86);
+        const lying = new T.Matrix4().makeRotationY(angleOf(s.turn)).multiply(new T.Matrix4().makeRotationX(-Math.PI / 2)).multiply(new T.Matrix4().makeRotationZ(Math.PI / 2)).setPosition(x + out[0] * front, LAYER.code, z + out[1] * front).multiply(new T.Matrix4().makeScale(wide, wide * 0.4, 1));
+        write(s.code, lying);
+        if (!s.dock) continue;
+        const door = [x - out[0] * 9.3, z - out[1] * 9.3], turn = Math.PI / 2 - a, frame2 = frameOf(door[0], door[1], turn), w = Math.min(s.width / 1e3 - 0.4, 2.8);
+        pads.box(frame2, 14278626, 0, DOCK + 1.4, 0.05, w, 2.8, 0.1);
+        for (let y = 0.5; y < 2.8; y += 0.56) pads.box(frame2, 11976644, 0, DOCK + y, 0.11, w, 0.03, 0.02);
+        for (const side of [-1, 1]) {
+          pads.box(frame2, 2107179, side * (w / 2 + 0.14), DOCK + 1.35, 0.17, 0.28, 2.9, 0.34);
+          pads.box(frame2, 1580065, side * (w / 2 - 0.35), DOCK - 0.28, 0.12, 0.3, 0.45, 0.24);
+          pads.box(frame2, 15707176, side * (s.width / 2e3 - 0.05), 0.45, 0.9, 0.14, 0.9, 0.14);
+        }
+        pads.box(frame2, 2107179, 0, DOCK + 2.95, 0.17, w + 0.56, 0.3, 0.34);
+        pads.box(frame2, 1388096, 0, DOCK + 3.65, 0.06, 2.1, 0.86, 0.12);
+        write(s.code, frame2.matrix.clone().multiply(new T.Matrix4().makeTranslation(0, DOCK + 3.65, 0.14)).multiply(new T.Matrix4().makeScale(2, 0.8, 1)));
+      }
+      const fences = parts();
+      for (const barrier of outdoor.barriers || []) {
+        const line = barrier.line.map(put);
+        line.forEach((p, i) => {
+          fences.tube(frameOf(p[0], p[1], 0), 6714236, 0, FENCE / 2, 0, 0.05, FENCE, "y");
+          if (!i || far(line[i - 1], p) < 0.05) return;
+          const a = line[i - 1], long = far(a, p), frame2 = frameOf((a[0] + p[0]) / 2, (a[1] + p[1]) / 2, -Math.atan2(p[1] - a[1], p[0] - a[0]));
+          for (const y of [0.12, FENCE - 0.05]) fences.box(frame2, 6714236, 0, y, 0, long, 0.05, 0.05);
+          fences.box(frame2, "mesh", 0, FENCE / 2, 0, long, FENCE - 0.2, 0.02);
+          for (let x = -long / 2 + 3; x < long / 2 - 1; x += 3) fences.box(frame2, 6714236, x, FENCE / 2, 0, 0.06, FENCE, 0.06);
+        });
+      }
+      const gates = (outdoor.gates || []).map((g) => {
+        const [x, z] = put(g.at), near = (outdoor.ways || []).filter((w) => !WALKS.includes(w.kind)).flatMap((w) => w.line.slice(1).map((b, i) => [w.line[i], b])).sort((p, q) => Math.min(far(p[0], g.at), far(p[1], g.at)) - Math.min(far(q[0], g.at), far(q[1], g.at)))[0];
+        const angle = near ? Math.PI / 2 - Math.atan2(near[1][1] - near[0][1], near[1][0] - near[0][0]) : 0, frame2 = frameOf(x, z, angle);
+        for (const side of [-1, 1]) {
+          fences.box(frame2, 1653849, side * 4.4, 2.7, 0, 0.35, 5.4, 0.35);
+          fences.box(frame2, 15707176, side * 4.4, 0.45, 0, 0.55, 0.9, 0.55);
+        }
+        fences.box(frame2, 1653849, 0, 5.3, 0, 9.15, 0.9, 0.25);
+        if (g.name) for (const side of [0, Math.PI]) write(g.name, frame2.matrix.clone().multiply(new T.Matrix4().makeRotationY(side)).multiply(new T.Matrix4().makeTranslation(0, 5.3, 0.16)).multiply(new T.Matrix4().makeScale(2.1, 0.84, 1)));
+        return { name: g.name, at: g.at };
+      });
+      stand(walls, { cast: true });
+      stand(pads, { cast: true });
+      stand(fences, { cast: true });
+      drawCodes();
+      halls.visible = false;
+      const quad = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+      owned.add(quad);
+      const tint = new T.InstancedMesh(quad, new T.MeshBasicMaterial({ transparent: true, opacity: 0.45, depthWrite: false }), Math.max(1, slots.length));
+      const edge = new T.InstancedMesh(quad, new T.MeshBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false }), Math.max(4, slots.length * 4));
+      for (const mesh of [tint, edge]) {
+        mesh.frustumCulled = false;
+        mesh.renderOrder = mesh === tint ? 1 : 2;
+        scene.add(mesh);
+      }
+      const byPlace = new Map(slots.map((s, index) => {
+        const [x, z] = put([s.x, s.y]);
+        return [s.place, Object.assign(s, { index, at: new T.Vector3(x, 0, z), angle: angleOf(s.turn), l: s.length / 1e3, w: s.width / 1e3 })];
+      }));
+      const layers = sdk.yardLayers({
+        scene,
+        surface,
+        hemi,
+        sun,
+        slots,
+        gates,
+        buildings,
+        put,
+        still,
+        requestDraw,
+        route: roads.route,
+        high: (b) => b.behind ? BUILDING - 0.6 : BUILDING,
+        ways: (outdoor.ways || []).filter((w) => !WALKS.includes(w.kind) && w.line.length > 1).map((w) => ({ line: w.line, width: WIDTHS[w.kind] || 5 }))
+      });
+      let stays = null;
+      const blank = new T.Matrix4().makeScale(0, 0, 0), colour = new T.Color(), up = new T.Vector3(0, 1, 0);
+      const lay = (s, x, z, l, w, y) => new T.Matrix4().makeRotationY(s.angle).setPosition(s.at.x, y, s.at.z).multiply(new T.Matrix4().makeTranslation(x, 0, z)).multiply(new T.Matrix4().makeScale(l, 1, w));
+      function paint() {
+        for (const s of slots) {
+          const state = states[s.place], picked = s.place === chosen, code = state?.state;
+          tint.setMatrixAt(s.index, state ? lay(s, 0, 0, s.l - 0.2, s.w - 0.2, LAYER.slot) : blank);
+          if (state) tint.setColorAt(s.index, colour.copy(surface.rgb(state.kept ? KEPT : COLOURS[code] || COLOURS.closed)));
+          const t = picked ? 0.35 : 0.22, sides = [[0, s.w / 2 - t / 2, s.l, t], [0, t / 2 - s.w / 2, s.l, t], [s.l / 2 - t / 2, 0, t, s.w], [t / 2 - s.l / 2, 0, t, s.w]];
+          sides.forEach((side, i) => {
+            edge.setMatrixAt(s.index * 4 + i, state && (picked || state.kept) ? lay(s, ...side, LAYER.pick) : blank);
+            edge.setColorAt(s.index * 4 + i, colour.copy(surface.rgb(picked ? PICKED : KEPT)));
+          });
+        }
+        for (const mesh of [tint, edge]) {
+          mesh.instanceMatrix.needsUpdate = true;
+          if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        }
+      }
+      const models = /* @__PURE__ */ new Map();
+      const model = (variant) => {
+        if (!models.has(variant)) {
+          const [kind, tractor] = variant.split("+"), kit = parts();
+          drawUnit(kind, !!tractor, kit, surface);
+          const long = LONG[kind] + (tractor ? TRACTOR : 0), turn = new T.Matrix4().makeRotationY(Math.PI / 2).setPosition(-long / 2, 1.1, 0);
+          models.set(variant, { long, pieces: kit.merged().map(({ key: key2, shape }) => ({ key: key2, shape: shape.applyMatrix4(turn), mesh: null })) });
+        }
+        return models.get(variant);
+      };
+      const fit = (s, state) => {
+        const kind = state.state === "other" || !LONG[state.kind] ? "other" : state.kind, attached = state.attached && (kind === "trailer" || kind === "container") && LONG[kind] + TRACTOR < s.l * 1.1;
+        const variant = kind + (attached ? "+tractor" : ""), long = model(variant).long, share = Math.min(1, (s.l - (attached ? 0 : 0.4)) / long);
+        const at = s.dock ? -9.3 + 0.36 + long * share / 2 : 0;
+        return { variant, share, long: long * share, matrix: new T.Matrix4().makeRotationY(s.angle).setPosition(s.at).multiply(new T.Matrix4().makeTranslation(at, 0, 0)).multiply(new T.Matrix4().makeScale(share, 1, 1)) };
+      };
+      let states = {}, chosen = null, standing = /* @__PURE__ */ new Map(), moves = /* @__PURE__ */ new Map(), known = false;
+      function placeUnits() {
+        const rows = /* @__PURE__ */ new Map();
+        standing = /* @__PURE__ */ new Map();
+        for (const s of slots) {
+          const state = states[s.place];
+          if (state?.state !== "taken" && state?.state !== "other") continue;
+          if (state.unit && moves.has(state.unit)) continue;
+          const drawn = fit(s, state);
+          standing.set(s.place, drawn);
+          if (!rows.has(drawn.variant)) rows.set(drawn.variant, []);
+          rows.get(drawn.variant).push(drawn.matrix);
+        }
+        models.forEach(({ pieces }, variant) => {
+          const list = rows.get(variant) || [];
+          for (const piece of pieces) {
+            if (piece.mesh && piece.mesh.instanceMatrix.count < list.length) {
+              scene.remove(piece.mesh);
+              piece.mesh.dispose();
+              piece.mesh = null;
+            }
+            if (!piece.mesh) {
+              if (!list.length) continue;
+              piece.mesh = new T.InstancedMesh(piece.shape, surface.material(piece.key), Math.max(8, Math.ceil(list.length * 1.5)));
+              piece.mesh.castShadow = piece.mesh.receiveShadow = piece.key !== "shade";
+              piece.mesh.frustumCulled = false;
+              scene.add(piece.mesh);
+            }
+            list.forEach((matrix, i) => piece.mesh.setMatrixAt(i, matrix));
+            piece.mesh.count = list.length;
+            piece.mesh.instanceMatrix.needsUpdate = true;
+          }
+        });
+        renderer.shadowMap.needsUpdate = true;
+      }
+      const wayPoint = (path, d) => {
+        for (let i = 1; i < path.length; i++) {
+          const long = far(path[i - 1], path[i]);
+          if (d <= long || i === path.length - 1) {
+            const t = long ? Math.min(1, Math.max(0, d / long)) : 0;
+            return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t];
+          }
+          d -= long;
+        }
+        return path[0];
+      };
+      const blend = (a, b, t) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * t;
+      function drive(unit, state, from, to) {
+        const start = from ? [from.x, from.y] : gates[0].at, end = to ? [to.x, to.y] : gates[0].at, line = roads.route(start, end);
+        if (!line) return;
+        const path = line.map(put), long = path.slice(1).reduce((sum, p, i) => sum + far(path[i], p), 0);
+        if (long < 2) return;
+        const kind = LONG[state.kind] ? state.kind : "trailer", { pieces } = model(kind === "truck" ? kind : kind + "+tractor"), node = new T.Group();
+        for (const { key: key2, shape } of pieces) {
+          const mesh = new T.Mesh(shape, surface.material(key2));
+          mesh.castShadow = mesh.receiveShadow = true;
+          node.add(mesh);
+        }
+        scene.add(node);
+        stopDrive(unit);
+        moves.set(unit, { node, path, long, from, to, began: performance.now(), lasts: Math.min(6e3, Math.max(2200, long / 14 * 1e3)), label: state.label });
+      }
+      function stopDrive(unit) {
+        const move = moves.get(unit);
+        if (!move) return;
+        scene.remove(move.node);
+        moves.delete(unit);
+      }
+      function stepDrives(now) {
+        let ended = false;
+        moves.forEach((move, unit) => {
+          const t = Math.min(1, (now - move.began) / move.lasts), eased = t * t * (3 - 2 * t), d = eased * move.long;
+          const p = wayPoint(move.path, d), [a, b] = [wayPoint(move.path, Math.max(0, d - 4)), wayPoint(move.path, Math.min(move.long, d + 4))];
+          let angle = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+          const near = Math.min(12, move.long / 3);
+          if (move.from && d < near) angle = blend(move.from.angle, angle, d / near);
+          if (move.to && move.long - d < near) angle = blend(move.to.angle, angle, (move.long - d) / near);
+          move.node.position.set(p[0], 0, p[1]);
+          move.node.rotation.y = angle;
+          if (t < 1) return;
+          stopDrive(unit);
+          ended = true;
+        });
+        if (ended) {
+          placeUnits();
+          if (!moves.size) options.onMoving?.(false);
+        }
+        renderer.shadowMap.needsUpdate = true;
+      }
+      function setStates(next, { animate = false } = {}) {
+        const before = /* @__PURE__ */ new Map(), after = /* @__PURE__ */ new Map();
+        for (const [rows, map] of [[states, before], [next, after]]) for (const s of slots) if (rows[s.place]?.unit) map.set(rows[s.place].unit, { s, state: rows[s.place] });
+        const had = moves.size;
+        states = next;
+        moves.forEach((move, unit) => {
+          if (!animate || after.get(unit)?.s !== (move.to || void 0)) stopDrive(unit);
+        });
+        if (animate && known && !still.matches && !document.hidden) {
+          const changed = [.../* @__PURE__ */ new Set([...before.keys(), ...after.keys()])].filter((unit) => before.get(unit)?.s !== after.get(unit)?.s);
+          if (changed.length <= 6) for (const unit of changed) {
+            const [a, b] = [before.get(unit), after.get(unit)];
+            if (a && b || gates.length === 1) drive(unit, (b || a).state, a?.s || null, b?.s || null);
+          }
+        }
+        known = true;
+        paint();
+        placeUnits();
+        layers.states(states);
+        if (!!had !== !!moves.size) options.onMoving?.(moves.size > 0);
+        requestDraw();
+      }
+      const tags = /* @__PURE__ */ new Map(), pictures = /* @__PURE__ */ new Map();
+      const tag = (text, tone = "#152e40") => {
+        const key2 = tone + text;
+        if (!pictures.has(key2)) {
+          const canvas2 = document.createElement("canvas"), c = canvas2.getContext("2d"), font = "600 26px system-ui, sans-serif";
+          c.font = font;
+          canvas2.width = Math.ceil(c.measureText(text).width) + 24;
+          canvas2.height = 40;
+          c.fillStyle = tone;
+          c.beginPath();
+          c.roundRect(1, 1, canvas2.width - 2, 38, 8);
+          c.fill();
+          Object.assign(c, { font, fillStyle: "#ffffff", textAlign: "center", textBaseline: "middle" });
+          c.fillText(text, canvas2.width / 2, 21);
+          const map = new T.CanvasTexture(canvas2);
+          map.colorSpace = T.SRGBColorSpace;
+          pictures.set(key2, { width: canvas2.width / 2, height: 20, material: new T.SpriteMaterial({ map, depthTest: false, transparent: true, sizeAttenuation: false, toneMapped: false }) });
+        }
+        return pictures.get(key2);
+      };
+      const forget = (key2) => {
+        const picture = pictures.get(key2);
+        picture?.material.map.dispose();
+        picture?.material.dispose();
+        pictures.delete(key2);
+      };
+      const said = (state) => stays && state.stay ? { text: state.stay, tone: stays.over && state.seconds >= stays.over ? "#b42318" : void 0 } : { text: state.label };
+      const timed = () => slots.filter((s) => states[s.place]?.stay && standing.has(s.place)).map((s) => ({ s })).sort((a, b) => states[b.s.place].seconds - states[a.s.place].seconds).slice(0, TIMES);
+      function drawTags() {
+        const wanted = /* @__PURE__ */ new Map(), eye = camera.position;
+        const rows = stays ? timed() : slots.filter((s) => states[s.place]?.label && standing.has(s.place)).map((s) => ({ s, away: eye.distanceTo(s.at) })).filter((row) => row.away < NAMES_WITHIN).sort((a, b) => a.away - b.away).slice(0, NAMES);
+        if (chosen && states[chosen]?.label && standing.has(chosen)) {
+          const at = rows.findIndex((row) => row.s.place === chosen);
+          rows.unshift(at < 0 ? { s: byPlace.get(chosen) } : rows.splice(at, 1)[0]);
+        }
+        for (const sign of layers.signs()) wanted.set(sign.id, sign);
+        for (const { s } of rows) if (!wanted.has("a" + s.place)) wanted.set(s.place, { ...said(states[s.place]), at: new T.Vector3(0, 4.6, 0).add(new T.Vector3().setFromMatrixPosition(standing.get(s.place).matrix)) });
+        moves.forEach((move, unit2) => move.label && wanted.set("u" + unit2, { text: move.label, at: move.node.position.clone().setY(4.6) }));
+        tags.forEach((sprite, id) => {
+          if (wanted.has(id) && (wanted.get(id).tone || "") + wanted.get(id).text === sprite.userData.key) return;
+          scene.remove(sprite);
+          tags.delete(id);
+        });
+        const [w, h] = [host.clientWidth || 1, host.clientHeight || 1], unit = 2 * Math.tan(camera.fov * Math.PI / 360) / h, taken = [];
+        camera.updateMatrixWorld();
+        wanted.forEach(({ text, tone, at }, id) => {
+          let sprite = tags.get(id);
+          const picture = tag(text, tone);
+          if (!sprite) {
+            sprite = new T.Sprite(picture.material);
+            sprite.userData.key = (tone || "") + text;
+            sprite.center.set(0.5, 0);
+            sprite.renderOrder = 60;
+            scene.add(sprite);
+            tags.set(id, sprite);
+          }
+          sprite.position.copy(at);
+          sprite.scale.set(picture.width * unit, picture.height * unit, 1);
+          const p = at.clone().project(camera), [x, y] = [(p.x + 1) * w / 2, (1 - p.y) * h / 2];
+          sprite.visible = id === chosen || !taken.some(([a, b, half]) => Math.abs(a - x) < half + picture.width / 2 + 2 && Math.abs(b - y) < picture.height + 2);
+          if (sprite.visible) taken.push([x, y, picture.width / 2]);
+        });
+        if (pictures.size > 300) [...pictures.keys()].filter((key2) => ![...wanted.values()].some((row) => key2 === (row.tone || "#152e40") + row.text)).forEach(forget);
+      }
+      renderer.info.autoReset = false;
+      const pass = !low && renderer.extensions.has("EXT_color_buffer_float") ? sdk.contactPass(renderer, camera) : null;
+      let raf = null, glide = null, gone = false;
+      function requestDraw() {
+        if (raf === null && !gone) raf = requestAnimationFrame(draw);
+      }
+      function draw(now) {
+        raf = null;
+        if (gone) return;
+        if (glide) {
+          const t = Math.min(1, (now - glide.began) / 600), eased = t * t * (3 - 2 * t);
+          camera.position.lerpVectors(glide.from[0], glide.to[0], eased);
+          controls.target.lerpVectors(glide.from[1], glide.to[1], eased);
+          camera.lookAt(controls.target);
+          if (t >= 1) {
+            glide = null;
+            controls.update();
+          }
+        }
+        if (moves.size) stepDrives(now);
+        const near = Math.min(12, Math.max(0.15, Math.min(camera.position.y * 0.25, camera.position.distanceTo(controls.target) * 0.05)));
+        if (Math.abs(near - camera.near) > camera.near * 0.1) {
+          camera.near = near;
+          camera.updateProjectionMatrix();
+        }
+        if (layers.alive()) layers.step(now);
+        renderer.info.reset();
+        drawTags();
+        pass ? pass.draw(scene) : renderer.render(scene, camera);
+        if (glide || moves.size || layers.alive()) requestDraw();
+      }
+      const go = (position, target, direct) => {
+        const to = [new T.Vector3(...position), new T.Vector3(...target)];
+        if (!direct && !still.matches) glide = { from: [camera.position.clone(), controls.target.clone()], to, began: performance.now() };
+        else {
+          glide = null;
+          camera.position.copy(to[0]);
+          controls.target.copy(to[1]);
+          controls.update();
+        }
+        requestDraw();
+      };
+      const look = (x, z, reach, direct) => {
+        const back = camera.position.clone().sub(controls.target).setY(0);
+        if (back.lengthSq() < 0.01 || direct) back.set(0.35, 0, 1);
+        const away = reach / 2 / Math.tan(camera.fov * Math.PI / 360) / Math.min(1, camera.aspect || 1);
+        back.normalize().multiplyScalar(away * 0.78);
+        go([x + back.x, away * 0.68, z + back.z], [x, 0, z], direct);
+      };
+      const fitAll = (direct) => {
+        const eye = new T.PerspectiveCamera(camera.fov, camera.aspect, 1, 1e5), [w, d] = [(bounds[2] - bounds[0]) / 2e3 + 4, (bounds[3] - bounds[1]) / 2e3 + 4];
+        const back = new T.Vector3(0.3, 0.85, 1).normalize(), corner = new T.Vector3();
+        let [close, away] = [20, size * 6 + 100];
+        for (let i = 0; i < 18; i++) {
+          const middle2 = (close + away) / 2;
+          eye.position.copy(back).multiplyScalar(middle2);
+          eye.lookAt(0, 0, 0);
+          eye.updateMatrixWorld();
+          const all = [[-w, -d], [w, -d], [w, d], [-w, d]].every(([x, z]) => {
+            corner.set(x, 0, z).project(eye);
+            return Math.abs(corner.x) < 0.98 && Math.abs(corner.y) < 0.96 && corner.z < 1;
+          });
+          all ? away = middle2 : close = middle2;
+        }
+        controls.maxDistance = Math.max(controls.maxDistance, away * 1.5);
+        go(back.multiplyScalar(away).toArray(), [0, 0, 0], direct);
+      };
+      function focus(id) {
+        const s = byPlace.get(id), b = picks.find((row) => row.id === id);
+        if (s) look(s.at.x, s.at.z, 46);
+        else if (b) {
+          const [x1, y1, x2, y2] = boxOf(b.ring);
+          look((x1 + x2) / 2, (y1 + y2) / 2, Math.max(x2 - x1, y2 - y1) * 1.15);
+        }
+        return !!(s || b);
+      }
+      function select(id) {
+        chosen = id;
+        paint();
+        requestDraw();
+      }
+      const ray = new T.Raycaster(), hitBox = new T.Box3(), local = new T.Ray(), point = new T.Vector3();
+      function under(x, y) {
+        const r = renderer.domElement.getBoundingClientRect();
+        ray.setFromCamera({ x: 2 * (x - r.left) / r.width - 1, y: 1 - 2 * (y - r.top) / r.height }, camera);
+        let best = { place: null, away: Infinity };
+        const offer = (place, hit) => {
+          const away = hit ? hit.distanceTo(ray.ray.origin) : Infinity;
+          if (away < best.away) best = { place, away };
+        };
+        for (const s of slots) {
+          if (!states[s.place]) continue;
+          const frame2 = new T.Matrix4().makeRotationY(s.angle).setPosition(s.at);
+          local.copy(ray.ray).applyMatrix4(frame2.clone().invert());
+          hitBox.min.set(-s.l / 2, 0, -s.w / 2);
+          hitBox.max.set(s.l / 2, standing.has(s.place) ? 3.9 : 0.05, s.w / 2);
+          offer(s.place, local.intersectBox(hitBox, point)?.applyMatrix4(frame2));
+        }
+        for (const { id, ring, high, opens } of picks) {
+          const top2 = ray.ray.intersectPlane(new T.Plane(up, roofs.visible || !opens ? -high : -DOCK), new T.Vector3());
+          if (top2 && inside([top2.x, top2.z], ring)) offer(id, top2);
+          ring.forEach((a, i) => {
+            const b = ring[(i + 1) % ring.length], n = new T.Vector3(b[1] - a[1], 0, a[0] - b[0]).normalize();
+            const hit = ray.ray.intersectPlane(new T.Plane().setFromNormalAndCoplanarPoint(n, new T.Vector3(a[0], 0, a[1])), new T.Vector3());
+            const t = hit ? ((hit.x - a[0]) * (b[0] - a[0]) + (hit.z - a[1]) * (b[1] - a[1])) / (far(a, b) ** 2 || 1) : -1;
+            if (t >= 0 && t <= 1 && hit.y >= 0 && hit.y <= high) offer(id, hit);
+          });
+        }
+        return best.place;
+      }
+      let down = null, last = { place: null, at: 0 };
+      const canvas = renderer.domElement;
+      canvas.addEventListener("pointerdown", (event) => {
+        glide = null;
+        down = event.isPrimary ? [event.clientX, event.clientY] : null;
+      });
+      canvas.addEventListener("pointerup", (event) => {
+        if (!down || event.button !== 0 || Math.hypot(event.clientX - down[0], event.clientY - down[1]) > 6) return;
+        const place = under(event.clientX, event.clientY), now = performance.now(), again = place !== null && place === last.place && now - last.at < 450;
+        last = { place: again ? null : place, at: now };
+        select(place);
+        again ? options.onOpen?.(place) : options.onSelect?.(place);
+      });
+      canvas.addEventListener("webglcontextlost", (event) => {
+        event.preventDefault();
+        if (!gone) options.onLost?.();
+      });
+      controls.addEventListener("change", requestDraw);
+      let sized = false;
+      const resize = () => {
+        const [w, h] = [host.clientWidth, host.clientHeight];
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        if (!sized) fitAll(true);
+        sized = true;
+        requestDraw();
+      };
+      const observer = new ResizeObserver(resize);
+      observer.observe(host);
+      resize();
+      paint();
+      return {
+        places: Object.fromEntries(byPlace),
+        setStates,
+        select,
+        focus,
+        fit: () => fitAll(false),
+        zoom(k) {
+          const offset = camera.position.clone().sub(controls.target);
+          go(controls.target.clone().add(offset.setLength(Math.min(controls.maxDistance, Math.max(controls.minDistance, offset.length() / k)))).toArray(), controls.target.toArray());
+        },
+        /** Takes the roofs off the warehouses whose inside is drawn. */
+        openRoofs(on) {
+          roofs.visible = !on;
+          halls.visible = on;
+          renderer.shadowMap.needsUpdate = true;
+          requestDraw();
+        },
+        setNight: (on) => layers.setNight(on, states),
+        /** How long each piece of equipment stands there in place of its number; from `over` seconds on in red. */
+        setStays(on, over = 0) {
+          stays = on ? { over } : null;
+          requestDraw();
+        },
+        setFlows: layers.setFlows,
+        setAlerts: layers.setAlerts,
+        hasInside: buildings.some((b) => b.inside?.length),
+        /** For checks: what is drawn on each place and which units are on their way. */
+        drawn: () => ({ units: Object.fromEntries([...standing].map(([place, row]) => [place, row.variant])), moving: [...moves.keys()], times: stays ? timed().map(({ s }) => [s.place, said(states[s.place]).text]) : [], ...layers.drawn(), signs: [...tags.values()].filter((s) => s.visible).length, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+        screenOf(id) {
+          const s = byPlace.get(id), b = picks.find((row) => row.id === id), r = canvas.getBoundingClientRect();
+          if (!s && !b) return null;
+          const [x1, y1, x2, y2] = b ? boxOf(b.ring) : [];
+          const p = (s ? s.at.clone().setY(standing.has(id) ? 1.5 : 0) : new T.Vector3((x1 + x2) / 2, b.high, (y1 + y2) / 2)).project(camera);
+          return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height];
+        },
+        dispose() {
+          gone = true;
+          cancelAnimationFrame(raf);
+          observer.disconnect();
+          controls.dispose();
+          scene.traverse((node) => node.isInstancedMesh && node.dispose());
+          owned.forEach((shape) => shape.dispose());
+          codeMeshes.forEach(({ material }) => {
+            material.map.dispose();
+            material.dispose();
+          });
+          [tint, edge].forEach((mesh) => mesh.material.dispose());
+          [...pictures.keys()].forEach(forget);
+          layers.dispose();
+          pass?.dispose();
+          sun.shadow.dispose();
+          surface.dispose();
+          renderer.dispose();
+          renderer.forceContextLoss();
+          canvas.remove();
+        }
+      };
+    };
+  })(scope2.THREE, scope2.STwin);
   Object.assign(STwin, { projectObserved, projectSimulated });
-  var { createList, createTwin, planScene, planSnapshot, mergeOccupancy, planHistory, frame, skuBars } = STwin;
+  var { createList, createTwin, createYard, planScene, planSnapshot, mergeOccupancy, planHistory, frame, skuBars } = STwin;
   var modes = Object.freeze([...STwin.modes]);
 
   // ../target/sdk/element.mjs
@@ -25391,7 +26640,7 @@ void main() {
   function mountBridge(post, listen) {
     defineTwinElement();
     const view = document.querySelector("stwin-viewer");
-    let session, mode, lastId;
+    let session, mode, lastId, yard, yardHost;
     function send(id, event, detail = null) {
       const message = JSON.stringify({ version, session, id, event, detail });
       post(
@@ -25407,6 +26656,10 @@ void main() {
     function reset() {
       mode = null;
       view.clear();
+      yard?.dispose();
+      yardHost?.remove();
+      yard = yardHost = void 0;
+      view.hidden = false;
     }
     function suspend() {
       if (!session) return;
@@ -25427,6 +26680,40 @@ void main() {
         send(lastId, name, event.detail);
       });
     }
+    function openYard(plan) {
+      view.hidden = true;
+      yardHost = document.createElement("div");
+      yardHost.style.cssText = "position:fixed;inset:0";
+      view.after(yardHost);
+      const chosen = (open) => (place2) => yard && send(lastId, "select", place2 === null ? null : { kind: "place", id: place2, open });
+      const lost = () => {
+        if (!yard) return;
+        reset();
+        send(lastId, "error", "context_lost");
+      };
+      try {
+        yard = createYard(yardHost, plan, { onSelect: chosen(false), onOpen: chosen(true), onLost: lost });
+      } catch {
+        reset();
+        return send(lastId, "error", "scene_unavailable");
+      }
+      mode = "yard";
+      send(lastId, "ready", { mode: "yard", places: Object.keys(yard.places), inside: yard.hasInside });
+    }
+    const row = (value) => value && typeof value === "object" && !Array.isArray(value);
+    const place = (value) => value === null || Object.hasOwn(yard.places, value);
+    const parts = {
+      night: [(value) => typeof value === "boolean", (value) => yard.setNight(value)],
+      roofs: [(value) => typeof value === "boolean", (value) => yard.openRoofs(value)],
+      stays: [
+        (value) => value === null || Number.isFinite(value) && value >= 0,
+        (value) => value === null ? yard.setStays(false) : yard.setStays(true, value || void 0)
+      ],
+      flows: [(value) => value === null || Array.isArray(value) && value.every(row), (value) => yard.setFlows(value)],
+      alerts: [(value) => value === null || Array.isArray(value) && value.every(row), (value) => yard.setAlerts(value)],
+      select: [place, (value) => yard.select(value)],
+      focus: [(value) => value !== null && place(value), (value) => yard.focus(value)]
+    };
     listen(async (text) => {
       if (!session || document.hidden || !fits(text)) return;
       let message;
@@ -25471,13 +26758,32 @@ void main() {
             if (mode !== "snapshot") break;
             if (view.updateOccupancy(data) !== null) send(id, "ok");
             return;
+          case "yard":
+            reset();
+            if (!row(data)) break;
+            return openYard(data);
+          case "yard_states":
+            if (mode !== "yard" || !exact(data, ["states", "animate"]) || !row(data.states) || !Object.values(data.states).every(row) || typeof data.animate !== "boolean") break;
+            yard.setStates(data.states, { animate: data.animate });
+            return send(id, "ok");
+          case "yard_show": {
+            const names = mode === "yard" && row(data) ? Object.keys(data) : [];
+            if (!names.length || !names.every((name) => Object.hasOwn(parts, name) && parts[name][0](data[name]))) break;
+            let undrawn = 0;
+            for (const name of names) {
+              const answer = parts[name][1](data[name]);
+              if (name === "flows") undrawn = answer ?? 0;
+            }
+            return send(id, "ok", { undrawn });
+          }
           case "clear":
             if (data !== null) break;
             reset();
             return send(id, "ok");
           case "home":
             if (data !== null || !mode) break;
-            view.home();
+            if (yard) yard.fit();
+            else view.home();
             return send(id, "ok");
           case "seek":
             if (mode !== "demo" || !Number.isFinite(data) || data < 0 || data > 60) break;

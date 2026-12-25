@@ -8,6 +8,12 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
     case demo(String)
     case snapshot(warehouse: String, level: String, json: Data, list: [String: String]? = nil)
     case occupancy(Data)
+    /// Opens a yard from its plan (GET /api/v1/yard/{id}/plan, its data).
+    case yard(Data)
+    /// The state of every place at once, by place key.
+    case yardStates(Data, animate: Bool = false)
+    /// Any of night, roofs, stays, flows, alerts, select and focus.
+    case yardShow(Data)
     case play, pause
     case seek(Double)
     case home, clear
@@ -133,6 +139,15 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
       payload = request
     case .occupancy(let data):
       name = "occupancy"
+      payload = try object(data)
+    case .yard(let data):
+      name = "yard"
+      payload = try object(data)
+    case .yardStates(let data, let animate):
+      name = "yard_states"
+      payload = ["states": try object(data), "animate": animate] as [String: Any]
+    case .yardShow(let data):
+      name = "yard_show"
       payload = try object(data)
     case .play: name = "play"
     case .pause: name = "pause"
