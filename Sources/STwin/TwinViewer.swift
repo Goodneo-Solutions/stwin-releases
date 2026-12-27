@@ -8,6 +8,8 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
     case demo(String)
     case snapshot(warehouse: String, level: String, json: Data, list: [String: String]? = nil)
     case occupancy(Data)
+    /// Draws the way to a target over the open plan (the answer of GET /api/v1/twin/sites/{id}/guidance); nil clears it.
+    case guide(Data?, focus: Bool = false)
     /// Opens a yard from its plan (GET /api/v1/yard/{id}/plan, its data).
     case yard(Data)
     /// The state of every place at once, by place key.
@@ -146,6 +148,10 @@ public final class TwinViewer: NSObject, WKNavigationDelegate, WKScriptMessageHa
     case .occupancy(let data):
       name = "occupancy"
       payload = try object(data)
+    case .guide(let data, let focus):
+      name = "guide"
+      let walk: Any = try data.map(object) ?? NSNull()
+      payload = ["walk": walk, "focus": focus] as [String: Any]
     case .yard(let data):
       name = "yard"
       payload = try object(data)

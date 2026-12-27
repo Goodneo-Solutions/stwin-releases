@@ -19269,6 +19269,157 @@ void main() {
   var STwin = scope2.STwin;
   (function(root) {
     "use strict";
+    const copy = (value) => structuredClone(value);
+    const id = (value) => typeof value === "string" && value.trim().length > 0;
+    const phases = /* @__PURE__ */ new Set(["accepted", "partial", "pending", "rejected"]);
+    const sources = /* @__PURE__ */ new Set(["planned", "manual", "scan", "inertial", "fused"]);
+    const same = (a, b) => a.taskRef === b.taskRef && a.revision === b.revision && a.stepRef === b.stepRef;
+    function createGuidance2({ onEvent = () => {
+    } } = {}) {
+      let step = null, origin = null, route = null, request = null, generation = 0;
+      let closed = false, status = "empty", lastFix = -1;
+      const check2 = () => {
+        if (closed) throw Error("disposed");
+        if (!step) throw Error("no_step");
+      };
+      const emit = (type, data) => onEvent({ type, ...copy(data) });
+      const key2 = () => ({ taskRef: step.taskRef, revision: step.revision, stepRef: step.stepRef });
+      function invalidate() {
+        route = null;
+        generation++;
+      }
+      function loadStep(value) {
+        if (closed) throw Error("disposed");
+        if (!value || ![value.site, value.taskRef, value.stepRef, value.targetRef].every(id) || !Number.isSafeInteger(value.revision) || value.revision < 0) throw Error("invalid_step");
+        if (step && value.site === step.site && value.taskRef === step.taskRef) {
+          if (value.revision < step.revision || value.revision === step.revision && value.stepRef === step.stepRef && status !== "active") return false;
+        }
+        if (!step || step.site !== value.site || step.taskRef !== value.taskRef) {
+          origin = null;
+          lastFix = -1;
+        }
+        step = copy(value);
+        request = null;
+        status = "active";
+        invalidate();
+        return true;
+      }
+      function setOrigin(value) {
+        check2();
+        if (status !== "active") return false;
+        if (value?.site !== step.site || !id(value.ref) || !sources.has(value.source) || !Number.isSafeInteger(value.at) || value.at < 0) throw Error("invalid_origin");
+        if (["fused", "inertial"].includes(value.source) && (value.trusted !== true || !id(value.level))) return false;
+        if (value.at < lastFix) return false;
+        lastFix = value.at;
+        origin = copy(value);
+        invalidate();
+        emit("routeRequested", { ...key2(), generation, origin, targetRef: step.targetRef });
+        return true;
+      }
+      return {
+        loadStep,
+        setOrigin,
+        updateFix(fix) {
+          check2();
+          if (status !== "active" || fix?.site !== step.site || !["inertial", "fused"].includes(fix.source) || !Number.isSafeInteger(fix.at) || fix.at <= lastFix) return false;
+          if (fix.trusted !== true || !id(fix.level)) {
+            lastFix = fix.at;
+            origin = null;
+            invalidate();
+            emit("originRequired", key2());
+            return false;
+          }
+          return setOrigin(fix);
+        },
+        setRoute(value) {
+          check2();
+          if (status !== "active" || !origin || !value || !same(value, step) || value.generation !== generation) return false;
+          if (!Array.isArray(value.legs) || !value.legs.length || value.legs.some((leg) => !id(leg?.level) || !Array.isArray(leg.points) || !leg.points.length || leg.points.some((p) => !Number.isFinite(p?.x) || !Number.isFinite(p?.y)))) throw Error("invalid_route");
+          route = copy(value);
+          return true;
+        },
+        invalidateRoute() {
+          check2();
+          invalidate();
+          emit("routeInvalidated", key2());
+        },
+        preview(index) {
+          check2();
+          if (Number.isInteger(index) && route?.legs[index]) {
+            emit("preview", { ...key2(), index, leg: route.legs[index] });
+            return true;
+          }
+          return false;
+        },
+        focusTarget() {
+          check2();
+          emit("focus", { ...key2(), targetRef: step.targetRef });
+        },
+        requestAction(action, clientRequestId) {
+          check2();
+          if (request || status !== "active" || !id(clientRequestId) || !Array.isArray(step.allowedActions) || !step.allowedActions.includes(action)) return false;
+          request = { ...key2(), action, clientRequestId };
+          invalidate();
+          status = "pending";
+          emit("actionRequested", request);
+          return true;
+        },
+        applyReceipt(receipt) {
+          check2();
+          if (!request || !receipt || !same(receipt, request) || receipt.clientRequestId !== request.clientRequestId || !phases.has(receipt.status)) return false;
+          if (receipt.status === "pending") return true;
+          request = null;
+          status = receipt.status === "rejected" ? "active" : receipt.status;
+          if (status !== "active") invalidate();
+          emit("receipt", { ...key2(), status: receipt.status });
+          return true;
+        },
+        snapshot() {
+          if (closed) throw Error("disposed");
+          return copy({ step, origin, route, status, generation, request });
+        },
+        dispose() {
+          closed = true;
+          step = origin = route = request = null;
+          onEvent = () => {
+          };
+        }
+      };
+    }
+    function guidanceTasks2({ site } = {}) {
+      if (!id(site)) throw Error("invalid_site");
+      let asked = 0, task = null, applied = 0, revision2 = 0;
+      return {
+        ask: () => ++asked,
+        // Null for an answer overtaken by a later one, or a task with nothing left to go to.
+        next(answer, ticket, stepRef) {
+          if (!Number.isSafeInteger(ticket) || ticket < 1 || ticket > asked) throw Error("invalid_ticket");
+          if (ticket < applied) return null;
+          const step = answer?.steps?.find((s) => s.ref === (stepRef ?? answer.current_step));
+          if (!id(answer?.ref) || !id(answer.revision)) throw Error("invalid_task");
+          applied = ticket;
+          if (!task || task.ref !== answer.ref || task.revision !== answer.revision) revision2++;
+          task = { ref: answer.ref, revision: answer.revision };
+          return !step || !id(step.target?.key) ? null : { site, taskRef: answer.ref, stepRef: step.ref, revision: revision2, targetRef: step.target.key, allowedActions: copy(step.allowed_actions ?? []) };
+        },
+        // What an action is sent with as expected_revision; null once the step is of an older answer.
+        expected: (step) => task && step.taskRef === task.ref && step.revision === revision2 ? task.revision : null
+      };
+    }
+    function guideWalk(walk, plan) {
+      if (!walk || typeof walk !== "object") throw Error("invalid_route");
+      if (walk.warehouse !== plan.warehouse || walk.level !== plan.level) throw Error("scope_changed");
+      if (walk.layoutRev !== void 0 && walk.layoutRev !== plan.layoutRev) throw Error("resync_required");
+      const legs = walk.legs ?? [];
+      if (walk.to != null && !id(walk.to) || !Array.isArray(legs) || legs.some((leg) => !id(leg?.level) || !Array.isArray(leg.points) || leg.points.length < 2 || leg.points.some((p) => !Number.isFinite(p?.x) || !Number.isFinite(p?.y)))) throw Error("invalid_route");
+      return copy({ to: walk.to ?? null, legs, available: walk.available !== false });
+    }
+    createGuidance2.tasks = guidanceTasks2;
+    root.STwinGuidance = createGuidance2;
+    if (root.STwin) Object.assign(root.STwin, { createGuidance: createGuidance2, guidanceTasks: guidanceTasks2, guideWalk });
+  })(scope2);
+  (function(root) {
+    "use strict";
     const eps = 1e-9;
     function box(p, size, yaw = 0, owner) {
       const c = Math.cos(yaw), s = Math.sin(yaw);
@@ -24585,6 +24736,81 @@ void main() {
         draw();
         return reverse && state ? { ...state, t: 60 - state.t, stage: 6 - state.stage } : state;
       }
+      let guide = null;
+      function clearGuide() {
+        if (!guide) return;
+        scene.remove(guide);
+        guide.traverse((m) => {
+          m.geometry?.dispose();
+          m.material?.dispose();
+        });
+        guide = null;
+      }
+      function spot(key2) {
+        for (const r of data.items) {
+          if (r.id === key2) return { r, x: 0, y: r.height / 2, w: r.w, h: r.height };
+          const c = r.cells.find((cell2) => "grid:" + cell2.id === key2 && cell2.inBounds);
+          if (!c) continue;
+          const bw = r.w / r.bays, bh = r.height / r.levels;
+          return { r, x: (c.column - 0.5) * bw - r.w / 2, y: (r.levels - c.row + 0.5) * bh, w: bw, h: bh };
+        }
+        return null;
+      }
+      function showGuide(walk, focus) {
+        clearGuide();
+        const lines = walk?.available === false ? [] : (walk?.legs ?? []).filter((leg) => leg.level === data.level).map((leg) => leg.points.map((p) => new T.Vector3(p.x - data.width / 2, 0.06, p.y - data.depth / 2)));
+        const target = walk?.to == null ? null : spot(walk.to);
+        if (lines.length || target) {
+          guide = group(scene);
+          const paint = (color, opacity) => new T.MeshBasicMaterial({ color, opacity, transparent: true, depthTest: false, depthWrite: false });
+          const piece = (shape, material, x, y, z) => {
+            const m = new T.Mesh(shape, material);
+            m.position.set(x, y, z);
+            m.renderOrder = 10;
+            guide.add(m);
+            return m;
+          };
+          const wide = Math.min(0.5, Math.max(0.16, size * 6e-3));
+          for (const line of lines) {
+            let along = 0, next = wide * 6;
+            line.forEach((p, i) => {
+              piece(new T.CylinderGeometry(wide / 2, wide / 2, 0.02, 16), paint(750213, 0.9), p.x, p.y, p.z);
+              const q = line[i + 1], far = q?.distanceTo(p);
+              if (!far) return;
+              const turn = Math.atan2(q.x - p.x, q.z - p.z);
+              piece(new T.BoxGeometry(wide, 0.02, far), paint(750213, 0.9), (p.x + q.x) / 2, p.y, (p.z + q.z) / 2).rotation.y = turn;
+              for (; next < along + far; next += wide * 12) {
+                const at = p.clone().lerp(q, (next - along) / far);
+                const arrow = piece(new T.ConeGeometry(wide * 0.36, wide * 1.1, 3), paint(16777215, 0.95), at.x, at.y, at.z);
+                arrow.rotation.set(Math.PI / 2, turn, 0, "YXZ");
+                arrow.scale.z = 0.1;
+                arrow.renderOrder = 11;
+              }
+              along += far;
+            });
+          }
+          if (lines.length) {
+            const [from] = lines[0];
+            piece(new T.CylinderGeometry(wide * 1.3, wide * 1.3, 0.02, 32), paint(1598635, 0.9), from.x, from.y, from.z);
+          }
+          if (target) {
+            const { r } = target;
+            const at = [r.x + target.x * Math.cos(r.angle), target.y, r.z - target.x * Math.sin(r.angle)];
+            piece(new T.BoxGeometry(target.w * 1.03, target.h * 1.03, r.d * 1.06), paint(16612884, 0.55), ...at).rotation.y = r.angle;
+            const pin = Math.max(0.35, size * 0.012);
+            piece(new T.ConeGeometry(pin * 0.7, pin * 1.8, 20), paint(16612884, 0.95), at[0], r.height + pin * 1.4, at[2]).rotation.x = Math.PI;
+          }
+          if (focus) {
+            const box2 = new T.Box3().setFromObject(guide), centre = box2.getCenter(new T.Vector3());
+            const range = Math.max(4, box2.getSize(new T.Vector3()).length() * 1.1) / Math.min(1, camera.aspect);
+            endTracking(false);
+            preset = null;
+            setPose([[centre.x + range * 0.42, centre.y + range * 0.8, centre.z + range * 0.62], centre.toArray()]);
+          }
+        }
+        draw();
+        return { route: lines.length > 0, target: !!target };
+      }
       resize();
       home();
       seek(0);
@@ -24642,6 +24868,10 @@ void main() {
         clearState,
         renderDocks,
         dockFrames: dockStates,
+        guide(walk, { focus = false } = {}) {
+          if (demo) throw new Error("no_plan");
+          return showGuide(walk == null ? null : sdk.guideWalk(walk, data), focus);
+        },
         updateOccupancy(next, shelfIds) {
           if (demo || !data.layoutRev || !["id", "warehouse", "level", "layoutRev"].every((k) => next[k] === data[k]))
             throw new Error("resync_required");
@@ -25590,6 +25820,7 @@ void main() {
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = T.PCFShadowMap;
       renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
       const surface = sdk.surfaces(renderer, low), scene = new T.Scene(), camera = new T.PerspectiveCamera(45, 1, 0.3, size * 12 + 400);
       const sky = surface.rgb(13162723);
       scene.background = sky;
@@ -25722,7 +25953,14 @@ void main() {
       const reachOut = size * 8 + 300;
       const field = show(new T.PlaneGeometry(reachOut, reachOut).rotateX(-Math.PI / 2).translate(0, -0.03, 0), "field");
       owned.add(field.geometry);
-      const map = options.map?.({ scene, size, middle, requestDraw, anchor: plan.frame, low });
+      const flatten = (mesh, y) => {
+        mesh.material = mesh.material.clone();
+        Object.assign(mesh.material, { depthTest: false, depthWrite: false });
+        owned.add(mesh.material);
+        mesh.renderOrder = y - 100;
+      };
+      field.renderOrder = -200;
+      const map = options.map?.({ scene, size, middle, requestDraw, anchor: plan.frame, low, flatten });
       const floor = 14;
       const base = [put([bounds[0], bounds[1]]), put([bounds[2], bounds[3]])];
       polygon("yard", 0, [[base[0][0] - floor, base[0][1] - floor], [base[1][0] + floor, base[0][1] - floor], [base[1][0] + floor, base[1][1] + floor], [base[0][0] - floor, base[1][1] + floor]]);
@@ -25759,6 +25997,7 @@ void main() {
           }
         }
         const mesh = show(buffer(position, normal, uv), key2);
+        flatten(mesh, y);
         mesh.userData.ground = true;
       });
       flats.clear();
@@ -26322,7 +26561,7 @@ void main() {
         }
         const back = camera.position.clone().sub(controls.target).setY(0);
         if (back.lengthSq() < 0.01) back.set(0.35, 0, 1);
-        const distance = Math.min(overview * 0.42, 24, Math.max(9, Math.max(x2 - x1, z2 - z1) * 0.55));
+        const distance = Math.min(overview * 0.42, 24, Math.max(9, Math.max(x2 - x1, z2 - z1) * 0.55)) / Math.min(1, camera.aspect || 1);
         const eye = back.normalize().setY(0.95).setLength(distance).add(target);
         go(eye.toArray(), target.toArray());
         return true;
@@ -26336,6 +26575,13 @@ void main() {
           look((x1 + x2) / 2, (y1 + y2) / 2, Math.max(x2 - x1, y2 - y1) * 1.15);
         }
         return !!(s || b);
+      }
+      function begin(id) {
+        const b = picks.find((row) => row.id === id);
+        if (!b) return;
+        const [x1, z1, x2, z2] = boxOf(b.ring), away = camera.position.distanceTo(controls.target);
+        const reach = Math.max(overview * 0.85, Math.max(x2 - x1, z2 - z1) * 2.4);
+        if (reach * 1.25 / Math.min(1, camera.aspect || 1) < away) look((x1 + x2) / 2, (z1 + z2) / 2, reach, true);
       }
       function select(id) {
         chosen = id;
@@ -26401,7 +26647,10 @@ void main() {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        if (!sized) fitAll(true);
+        if (!sized) {
+          fitAll(true);
+          begin(options.start);
+        }
         sized = true;
         requestDraw();
       };
@@ -27108,7 +27357,7 @@ void main() {
     };
   })(scope2.THREE, scope2.STwin = scope2.STwin || {});
   Object.assign(STwin, { projectObserved, projectSimulated });
-  var { createList, createTwin, createYard, createSorting, planScene, planSnapshot, mergeOccupancy, planHistory, frame, skuBars } = STwin;
+  var { createGuidance, guidanceTasks, createList, createTwin, createYard, createSorting, planScene, planSnapshot, mergeOccupancy, planHistory, frame, skuBars } = STwin;
   var modes = Object.freeze([...STwin.modes]);
 
   // ../target/sdk/element.mjs
@@ -27127,6 +27376,8 @@ void main() {
     #list;
     #listOptions;
     #snapshot;
+    #guide;
+    #planRev;
     #job;
     #request;
     #feed;
@@ -27231,6 +27482,7 @@ void main() {
       feed?.dispose();
       this.#job = void 0;
       this.#listOptions = void 0;
+      this.#guide = void 0;
       this.#playing = false;
       this.#time = 0;
       this.#release();
@@ -27329,6 +27581,7 @@ void main() {
           this.#snapshot = structuredClone(snapshot);
           scene = this.#snapshot;
         }
+        this.#planRev = data?.layoutRev;
         const select = (item) => {
           if (request !== this.#request) return;
           this.#emit(
@@ -27381,6 +27634,8 @@ void main() {
           { signal }
         );
         this.#fallback.hidden = true;
+        if (data && this.#viewer && this.#guide?.layoutRev === data.layoutRev) this.#viewer.guide(this.#guide.walk);
+        else this.#guide = void 0;
         if (!data) {
           this.#viewer.seek(this.#time);
           if (this.#playing) this.play();
@@ -27410,6 +27665,14 @@ void main() {
     }
     observationLayer() {
       return this.#layer ?? null;
+    }
+    /** Draws the way to a target over the plan, or clears it with null. A list shows none: both parts are false. */
+    showGuide(walk, options = {}) {
+      if (!this.#layer && !this.#list) throw new Error("no_snapshot");
+      if (!this.#viewer) return { route: false, target: false };
+      const drawn = this.#viewer.guide(walk, options);
+      this.#guide = walk == null ? void 0 : { layoutRev: this.#planRev, walk: structuredClone(walk) };
+      return drawn;
     }
     updateOccupancy(patch) {
       if (!this.#snapshot) throw new Error("no_snapshot");
@@ -27622,6 +27885,9 @@ void main() {
             if (mode !== "snapshot") break;
             if (view.updateOccupancy(data) !== null) send(id, "ok");
             return;
+          case "guide":
+            if (mode !== "snapshot" || !exact(data, ["walk", "focus"]) || typeof data.focus !== "boolean") break;
+            return send(id, "ok", view.showGuide(data.walk, { focus: data.focus }));
           case "yard":
             reset();
             if (!row(data)) break;
